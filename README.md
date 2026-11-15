@@ -56,7 +56,7 @@ and refuses to touch a ledger if the code changed without a pinned, approved ame
 ```powershell
 .\.venv\Scripts\python.exe scripts\ci.py                          # ruff + integrity + parity/data tests + honest-test tests
 .\.venv\Scripts\python.exe -B scripts\check_forward_integrity.py  # read-only: frozen fingerprints vs manifests/pins
-.\.venv\Scripts\python.exe -B scripts\verify_split.py --production ..\paper-trading-demo --research .   # byte comparison
+.\.venv\Scripts\python.exe -B scripts\verify_split.py --root . --ledgers-only   # ledger byte manifest (used for the 15 Nov 2026 split)
 ```
 
 The production dashboard (`python -m trading_system ui`) shows these forward tests read-only from
