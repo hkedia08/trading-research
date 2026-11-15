@@ -1,0 +1,44 @@
+# Local Python environment and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.us-market-scan-cache/
+.us-forward-cache/
+.india-market-cache/
+.cache/
+*-data-cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Forward-runner snapshots, error dumps and the V4 freeze lock (local, never committed)
+/honest-test/india-forward/calendars/
+/honest-test/india-forward/errors/
+/honest-test/india-forward-v4/calendars/
+/honest-test/india-forward-v4/errors/
+/honest-test/india-forward-v4/freeze.lock
+/honest-test/us-forward/calendars/
+/honest-test/us-forward/errors/
+
+# Local credentials and secret configuration
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Transient SQLite journals; preserve the forward ledger databases themselves
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Independent third-party clone (AGPL-3.0); retains its own Git history
+/backtesting.py/

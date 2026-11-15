@@ -1,0 +1,5 @@
+# Preserve frozen config/code/ledger bytes across Windows checkouts (frozen code hashes are byte-exact).
+*.py -text
+honest-test/india-forward/** -text
+honest-test/india-forward-v4/** -text
+honest-test/us-forward/** -text

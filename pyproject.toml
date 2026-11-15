@@ -1,0 +1,29 @@
+# Tool configuration only: this repository is not an installable package.
+# The production package (trading_system) is installed editable from ../paper-trading-demo into .venv.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::DeprecationWarning:trading_system.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Frozen/one-off research code is not reformatted or linted (frozen code hashes are byte-exact).
+extend-exclude = ["honest-test", "all-index-month", "backtesting.py", "*.ipynb", "check_nifty_*.py",
+                  "collect_index_month_data.py", "compare_all_index_month.py", "demo.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PTH", "DTZ",
+          "C4", "PIE", "LOG", "G", "PGH", "FLY", "RET", "T20"]
+ignore = ["E731", "RUF022", "S603", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "DTZ", "PTH", "B017", "S310", "T201"]
+"scripts/**" = ["T201"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["trading_system"]
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true
