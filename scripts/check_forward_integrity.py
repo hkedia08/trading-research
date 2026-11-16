@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Read-only integrity check of the three frozen forward tests (no network, no writes, never runs a ledger).
+"""Read-only integrity check of the frozen forward tests (no network, no writes, never runs a ledger).
 
 For each forward test it recomputes the frozen config+code fingerprint exactly as the runner does on every run
 (``code_sources`` + ``fingerprint``: SHA-256 of each imported research module by file name, independent of the
@@ -22,7 +22,11 @@ TESTS = (  # (label, runner module, ledger folder)
     ("India V2", "india_forward_paper", "india-forward"),
     ("U.S. V2", "us_forward_paper", "us-forward"),
     ("India V4", "india_forward_v4_paper", "india-forward-v4"),
+    ("India LV", "india_forward_lv_paper", "india-forward-lv"),
 )
+# Ledgers that may legitimately not exist yet: the runner freezes them on its first daily run. Only "never frozen"
+# (no versions folder at all) is accepted; a frozen ledger without its active.json still fails.
+FREEZE_PENDING_OK = {"india-forward-lv"}
 
 
 def check(label: str, module_name: str, ledger: str, pins: dict) -> bool:
@@ -31,6 +35,9 @@ def check(label: str, module_name: str, ledger: str, pins: dict) -> bool:
     fingerprint = getattr(module, "fingerprint", base.fingerprint)
     accepted_record = getattr(module, "accepted_record", base.accepted_record)
     folder = HONEST / ledger
+    if ledger in FREEZE_PENDING_OK and not (folder / "active.json").exists() and not (folder / "versions").exists():
+        print(f"OK  {label:9} not frozen yet (first daily run freezes it); code imports cleanly")
+        return True
     version = json.loads((folder / "active.json").read_text())["version"]
     manifest = json.loads((folder / "versions" / version / "manifest.json").read_text())
     digest, hashes = fingerprint(manifest["config"], module.code_sources())

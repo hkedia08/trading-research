@@ -1355,3 +1355,20 @@ value/quality/combo tested from May 2009, low volatility from 2006). Frozen cost
 * Independent GPT-6.1 Sol review: no verdict-changing defect; review fixes applied, verdicts unchanged.
 
 Details: [`india-factors-research/README.md`](india-factors-research/README.md).
+
+### LV forward paper test (approved 16 November 2026)
+
+`india_forward_lv_paper.py` paper-trades the pre-registered **low-volatility factor** exactly as in the research
+round: from the official NSE top-200 by liquidity (close >= INR 50, 253 complete closes, 63-session vol <= 80%, no
++50%/-60% jump), it holds the 30 names with the lowest 252-session volatility, equal weight, buffered (incumbents
+ranked within 60 kept), rebalanced at each month's last session and filled at the next open. Side by side in the
+same ledger (`india-forward-lv/`): a **V0 momentum control** (production rules) and **NIFTYBEES** buy-and-hold,
+INR 10 lakh each, pre-tax, frozen `india_momentum` costs. It copies the India V4 runner's machinery, separately:
+- one-time freeze from the latest completed close (fills at the next open after the freeze);
+- catch-up of missed completed sessions and `waiting_for_data` when provider data are incomplete;
+- guarded official-bhavcopy close fallback;
+- idempotent, one mark per session;
+- frozen config+code SHA-256, with amendments only via `AMENDMENTS` + `forward_amendment_pins.json`.
+
+It imports none of the other runners and writes only to `india-forward-lv/`. Paper only, no broker. The backtest DSR
+was 0.68, so this observes live behaviour; it cannot prove an edge. Review at 6 and 12 months without tuning.

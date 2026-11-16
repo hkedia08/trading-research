@@ -16,6 +16,7 @@ The production system never imports this repository. This repository imports the
 | `honest-test/india-forward/` | India V2 forward ledgers (runner `india_forward_paper.py`, run through `india_forward_v2_guard.py`) |
 | `honest-test/us-forward/` | U.S. V2 forward ledgers (runner `us_forward_paper.py`) |
 | `honest-test/india-forward-v4/` | India V4 forward ledgers (runner `india_forward_v4_paper.py`) |
+| `honest-test/india-forward-lv/` | India low-volatility (LV) factor forward ledgers (runner `india_forward_lv_paper.py`; approved 16 Nov 2026) |
 | `honest-test/forward_amendment_pins.json` | approved amendment pins (destination fingerprints) |
 | `all-index-month/`, `*.py`/`*.csv`/`*.json` at the root | the early one-off index studies and the fictional `demo.py` |
 | `backtesting.py/` | independent clone of Backtesting.py (AGPL-3.0, ignored by Git) |
@@ -44,6 +45,7 @@ cd C:\Users\harshkedia\Downloads\trading-research
 .\.venv\Scripts\python.exe -B .\honest-test\india_forward_v2_guard.py   # India V2
 .\.venv\Scripts\python.exe -B .\honest-test\us_forward_paper.py         # U.S. V2
 .\.venv\Scripts\python.exe -B .\honest-test\india_forward_v4_paper.py   # India V4
+.\.venv\Scripts\python.exe -B .\honest-test\india_forward_lv_paper.py   # India LV factor (first run freezes it)
 ```
 
 Each prints JSON with `status` `skip`, `already_recorded`, `waiting_for_data` (nothing written) or

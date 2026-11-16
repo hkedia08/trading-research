@@ -16,12 +16,15 @@ __pycache__/
 .coverage.*
 htmlcov/
 
-# Forward-runner snapshots, error dumps and the V4 freeze lock (local, never committed)
+# Forward-runner snapshots, error dumps and the V4/LV freeze locks (local, never committed)
 /honest-test/india-forward/calendars/
 /honest-test/india-forward/errors/
 /honest-test/india-forward-v4/calendars/
 /honest-test/india-forward-v4/errors/
 /honest-test/india-forward-v4/freeze.lock
+/honest-test/india-forward-lv/calendars/
+/honest-test/india-forward-lv/errors/
+/honest-test/india-forward-lv/freeze.lock
 /honest-test/us-forward/calendars/
 /honest-test/us-forward/errors/
 

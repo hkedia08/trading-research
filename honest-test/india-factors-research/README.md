@@ -184,6 +184,8 @@ DSRs (0.677 / 0.139 / 0.505 / 0.645) and checked:
   drawdown in every crash window except 2024-25. It beat NIFTYBEES and V0 risk-adjusted in both holdouts, including
   2006–2022. But its DSR is 0.68, it badly lags momentum in strong bull markets, and LV was already known to
   work in the U.S. study. Adding it to the forward runs is your decision; no forward test was created.
+  **Update 16 Nov 2026:** the user approved it; it now runs as `honest-test/india_forward_lv_paper.py`
+  (ledger `honest-test/india-forward-lv/`), unchanged from this pre-registration.
 * The multi-factor combo is not worth it: it has lower returns than V0, a fragile edge, and depends on noisy
   free filings data.
 * Value is not worth it on this evidence: it had deep drawdowns, and its recent strength is the
