@@ -61,6 +61,10 @@ INTEGRATED_URL = "https://www.nseindia.com/api/integrated-filing-results"
 INTEGRATED_TYPE = "Integrated Filing- Financials"
 FUND_START = pd.Timestamp("2007-10-31")             # filings carry broadcast timestamps from January 2008
 INTEGRATED_FROM = pd.Timestamp("2024-12-31")        # integrated filings replace results from the Mar-2025 quarter
+# In the HTML era NSE lists the March quarter only as an annual (cumulative) result, and reserves (book value)
+# are reported with annual results; FY2018-19 (the XBRL transition) has many quarters without a document:
+# standalone annual results are also used, up to FY2018-19.
+ANNUAL_UNTIL = pd.Timestamp("2019-03-31")
 LOOKBACK_DAYS = 1100                                 # ~12 quarters of history before a symbol's first month
 LIST_INTERVAL, DOC_INTERVAL = 2.0, 0.7               # seconds between requests (API / static archive)
 MAX_DOC_BYTES = 25 * 1024 * 1024
@@ -441,8 +445,14 @@ def symbol_spans(months: dict[pd.Timestamp, list[str]]) -> dict[str, tuple[pd.Ti
 
 
 def needed(record: dict, span: tuple[pd.Timestamp, pd.Timestamp]) -> bool:
-    """Standalone quarterly filing with a public timestamp inside the symbol's window and a document link."""
-    if record["consolidated"] or record["period"] != "Quarterly" or not record["doc_url"]:
+    """Standalone quarterly filing (or, up to ``ANNUAL_UNTIL``, annual filing) with a public timestamp inside
+    the symbol's window and a document link."""
+    if record["consolidated"] or not record["doc_url"]:
+        return False
+    if record["period"] == "Annual":
+        if record["period_end"] is None or pd.Timestamp(record["period_end"]) > ANNUAL_UNTIL:
+            return False
+    elif record["period"] != "Quarterly":
         return False
     if record["available_at"] is None:
         return False
@@ -455,9 +465,13 @@ def _symbol_records(store: FilingStore, api, symbol: str, span, stats: dict) -> 
     for source, url, params, normalize in (
             ("results", NSE_RESULTS_URL, {"index": "equities", "symbol": symbol, "period": "Quarterly"},
              normalize_results_rows),
+            ("annual", NSE_RESULTS_URL, {"index": "equities", "symbol": symbol, "period": "Annual"},
+             normalize_results_rows),
             ("integrated", INTEGRATED_URL, {"index": "equities", "symbol": symbol, "type": INTEGRATED_TYPE},
              normalize_integrated_rows)):
         if source == "integrated" and span[1] < INTEGRATED_FROM:
+            continue
+        if source == "annual" and span[0] - pd.Timedelta(days=LOOKBACK_DAYS) > ANNUAL_UNTIL + pd.Timedelta(days=200):
             continue
         payload = store.get_list(symbol, source)
         if payload is None:
@@ -566,7 +580,8 @@ def filing_records() -> pd.DataFrame:
     docs = parsed_documents(store)
     rows = []
     for symbol, span in sorted(spans.items()):
-        for source, normalize in (("results", normalize_results_rows), ("integrated", normalize_integrated_rows)):
+        for source, normalize in (("results", normalize_results_rows), ("annual", normalize_results_rows),
+                                  ("integrated", normalize_integrated_rows)):
             payload = store.get_list(symbol, source)
             if payload is None:
                 continue

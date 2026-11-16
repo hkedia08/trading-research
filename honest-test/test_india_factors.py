@@ -134,6 +134,43 @@ def test_fundamental_panel_uses_filings_only_after_their_broadcast_day():
     assert lagged["ttm_eps"]["A"].isna().all()
 
 
+def test_fourth_quarter_derived_from_annual_minus_three_quarters():
+    q = {e: _filing(e + pd.Timedelta(days=40), e, 2.0) for e in pd.to_datetime(
+        ["2009-06-30", "2009-09-30", "2009-12-31"])}
+    q[pd.Timestamp("2009-03-31")] = _filing("2009-01-31", "2009-03-31", 1.0)   # unrelated older quarter
+    annual = {pd.Timestamp("2010-03-31"): fx.Filing(pd.Timestamp("2010-05-20"), pd.Timestamp("2010-03-31"), "9",
+                                                    10.0, 100.0, 10.0, 900.0, annual=True)}
+    out = fx.fundamentals_at(q, pd.Timestamp("2010-06-30"), lambda _: 1.0, annual)
+    assert out["ttm_eps"] == pytest.approx(10.0)                    # 4 + (10 - 6) + 2 + 2 ... = annual EPS
+    assert out["bvps"] == pytest.approx(100.0)                      # (100 + 900) / 10 shares
+    no_q3 = {k: v for k, v in q.items() if k != pd.Timestamp("2009-12-31")}
+    assert fx.fundamentals_at(no_q3, pd.Timestamp("2010-06-30"), lambda _: 1.0, annual)["ttm_eps"] is None
+
+
+def test_book_uses_profit_over_eps_when_face_value_is_blank():
+    end = pd.Timestamp("2010-03-31")
+    filing = fx.Filing(pd.Timestamp("2010-05-01"), end, "1", 5.0, 100.0, 0.0, 400.0, net_profit=50.0, annual=True)
+    out = fx.fundamentals_at({}, pd.Timestamp("2010-06-30"), lambda _: 1.0, {end: filing})
+    assert out["bvps"] == pytest.approx(50.0)                       # (100 + 400) / (50 / 5) shares
+
+
+def test_filings_by_symbol_splits_quarterly_annual_and_drops_zero_reserves():
+    base = {"symbol": "A", "doc_status": "ok", "consolidated": False, "seq": "1", "eps_basic": 1.0,
+            "paid_up_capital": 10.0, "face_value": 1.0, "net_profit": 5.0, "doc_period_start": None,
+            "doc_period_end": None}
+    records = pd.DataFrame([
+        {**base, "period": "Quarterly", "period_start": "2010-04-01", "period_end": "2010-06-30",
+         "cumulative": "Non-cumulative", "available_at": "2010-07-20T18:00:00+05:30", "reserves": 0.0},
+        {**base, "period": "Annual", "period_start": "2009-04-01", "period_end": "2010-03-31",
+         "cumulative": "Cumulative", "available_at": "2010-05-20T18:00:00+05:30", "reserves": 50.0},
+        {**base, "period": "Quarterly", "period_start": "2009-04-01", "period_end": "2009-12-31",
+         "cumulative": "Cumulative", "available_at": "2010-01-20T18:00:00+05:30", "reserves": None}])
+    items = fx.filings_by_symbol(records)["A"]
+    assert [(f.period_end.date().isoformat(), f.annual, f.reserves) for f in items] == [
+        ("2010-03-31", True, 50.0), ("2010-06-30", False, None)]
+    assert fx.filings_by_symbol(records, pd.Timestamp("2010-06-30"))["A"][-1].annual
+
+
 def test_stability_is_negative_coefficient_of_variation():
     ends = pd.date_range("2018-03-31", periods=8, freq="QE")[::-1]
     values = [1.0, 2.0] * 4

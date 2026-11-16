@@ -73,6 +73,8 @@ class Filing:
     paid_up: float | None
     face: float | None
     reserves: float | None
+    net_profit: float | None = None
+    annual: bool = False         # annual (cumulative, ~12-month) result
 
 
 def _finite(value) -> float | None:
@@ -84,9 +86,10 @@ def _finite(value) -> float | None:
 
 
 def filings_by_symbol(records: pd.DataFrame, cutoff: pd.Timestamp | None = None) -> dict[str, list[Filing]]:
-    """Usable standalone quarterly filings per symbol, sorted by availability (then NSE sequence number).
+    """Usable standalone quarterly and annual filings per symbol, sorted by availability (then NSE sequence).
 
-    The period end comes from the document (the filed numbers) and falls back to the list metadata.
+    Quarterly = non-cumulative statement covering <= 100 days; annual = list period 'Annual' covering 330-400
+    days. The period end comes from the document (the filed numbers) and falls back to the list metadata.
     ``cutoff`` drops filings that became public after it (look-ahead check)."""
     ok = records[(records["doc_status"] == "ok") & records["available_at"].notna()].copy()
     ok = ok[~ok["consolidated"].astype(str).str.lower().isin(("true", "1"))]
@@ -95,19 +98,24 @@ def filings_by_symbol(records: pd.DataFrame, cutoff: pd.Timestamp | None = None)
     end = ok["doc_period_end"].where(ok["doc_period_end"].notna(), ok["period_end"])
     ok["end"] = pd.to_datetime(end, errors="coerce")
     ok = ok[ok["end"].notna()]
-    # quarterly figures only: drop cumulative (year-to-date / annual) statements and periods over 100 days
-    if "cumulative" in ok:
-        ok = ok[ok["cumulative"].fillna("").astype(str).str.strip().str.lower() != "cumulative"]
     start = pd.to_datetime(ok["doc_period_start"].where(ok["doc_period_start"].notna(), ok["period_start"]),
                            errors="coerce")
-    ok = ok[start.isna() | ((ok["end"] - start).dt.days <= 100)]
+    days = (ok["end"] - start).dt.days
+    annual = ok["period"].astype(str).eq("Annual")
+    cumulative = ok["cumulative"].fillna("").astype(str).str.strip().str.lower().eq("cumulative") \
+        if "cumulative" in ok else pd.Series(False, index=ok.index)
+    quarterly = ~annual & ~cumulative & (start.isna() | (days <= 100))
+    yearly = annual & days.between(330, 400)
+    ok["is_annual"] = yearly
+    ok = ok[quarterly | yearly]
     if cutoff is not None:
         ok = ok[ok["available_day"] <= cutoff]
     out: dict[str, list[Filing]] = {}
     for row in ok.sort_values(["symbol", "available_day", "seq"]).itertuples(index=False):
+        reserves = _finite(row.reserves)
         out.setdefault(row.symbol, []).append(Filing(
             row.available_day, row.end, str(row.seq), _finite(row.eps_basic), _finite(row.paid_up_capital),
-            _finite(row.face_value), _finite(row.reserves)))
+            _finite(row.face_value), reserves if reserves else None, _finite(row.net_profit), bool(row.is_annual)))
     return out
 
 
@@ -116,24 +124,58 @@ def consecutive(ends: list[pd.Timestamp]) -> bool:
     return all(QUARTER_GAP_DAYS[0] <= (a - b).days <= QUARTER_GAP_DAYS[1] for a, b in zip(ends, ends[1:]))
 
 
-def fundamentals_at(known: dict[pd.Timestamp, Filing], day: pd.Timestamp, factor_at) -> dict:
+def shares_today(filing: Filing, sf: float | None) -> float | None:
+    """Share count on the split-adjusted basis of today's price: paid-up capital / face value, else (when the
+    company left those blank or zero) net profit / basic EPS of the same filing."""
+    if sf is None or sf <= 0:
+        return None
+    if filing.paid_up and filing.face and filing.paid_up > 0 and filing.face > 0:
+        return filing.paid_up / filing.face / sf
+    if filing.net_profit and filing.eps and filing.net_profit / filing.eps > 0:
+        return filing.net_profit / filing.eps / sf
+    return None
+
+
+def quarterly_eps(known: dict[pd.Timestamp, Filing], annual: dict[pd.Timestamp, Filing], factor_at) -> dict:
+    """Quarter end -> split-adjusted EPS from quarterly filings; when exactly one quarter of a fiscal year has
+    no quarterly filing (usually the fourth, filed only as an annual result before 2018), it is derived as
+    annual EPS minus the other three quarters (approximate when the share count changed during the year)."""
+    eps = {}
+    for end, filing in known.items():
+        sf = factor_at(filing.available)
+        if filing.eps is not None and sf is not None:
+            eps[end] = filing.eps * sf
+    for end, filing in annual.items():
+        if filing.eps is None:
+            continue
+        quarters = [end - pd.offsets.QuarterEnd(k) if k else end for k in range(4)]
+        missing = [q for q in quarters if q not in eps]
+        sf = factor_at(filing.available)
+        if sf is None or len(missing) != 1:
+            continue
+        eps[missing[0]] = filing.eps * sf - sum(eps[q] for q in quarters if q != missing[0])
+    return eps
+
+
+def fundamentals_at(known: dict[pd.Timestamp, Filing], day: pd.Timestamp, factor_at,
+                    annual: dict[pd.Timestamp, Filing] | None = None) -> dict:
     """Per-share fundamentals of one company at a signal date from the filings already public.
 
-    ``known`` maps period end -> latest public filing for that quarter. ``factor_at(date)`` is the split
+    ``known``/``annual`` map period end -> latest public quarterly/annual filing. ``factor_at(date)`` is the split
     factor (split-adjusted / as-traded price) on the last session on or before ``date``; per-share figures are
     multiplied by it so they share the basis of the split-adjusted price (only splits between the filing and
     the signal date matter). Returns ttm_eps, bvps (split-adjusted), stability (-CV of 8 quarterly EPS)."""
+    annual = annual or {}
     out = {"ttm_eps": None, "bvps": None, "stability": None}
-    ends = sorted(known, reverse=True)
+    by_quarter = quarterly_eps(known, annual, factor_at)
+    ends = sorted(by_quarter, reverse=True)
     if not ends or (day - ends[0]).days > MAX_QUARTER_AGE_DAYS:
         ends = []
     eps = []
     for i, end in enumerate(ends[:STABILITY_QUARTERS]):
-        filing = known[end]
-        sf = factor_at(filing.available)
-        if filing.eps is None or sf is None or (i and not consecutive([ends[i - 1], end])):
+        if i and not consecutive([ends[i - 1], end]):
             break
-        eps.append(filing.eps * sf)
+        eps.append(by_quarter[end])
     if len(eps) >= TTM_QUARTERS:
         out["ttm_eps"] = float(sum(eps[:TTM_QUARTERS]))
     if len(eps) >= STABILITY_QUARTERS:
@@ -141,17 +183,24 @@ def fundamentals_at(known: dict[pd.Timestamp, Filing], day: pd.Timestamp, factor
         scale = float(np.mean(np.abs(values)))
         if scale > 0:
             out["stability"] = -float(np.std(values, ddof=1) / scale)
-    for end in sorted(known, reverse=True):
-        if (day - end).days > MAX_BOOK_AGE_DAYS:
+    candidates = sorted([*known.values(), *annual.values()], key=lambda f: (f.period_end, f.available), reverse=True)
+    newest_shares = newest_paid_up = None
+    for filing in sorted([*known.values(), *annual.values()], key=lambda f: f.available, reverse=True):
+        newest_shares = newest_shares or shares_today(filing, factor_at(filing.available))
+        newest_paid_up = newest_paid_up or (filing.paid_up if filing.paid_up and filing.paid_up > 0 else None)
+        if newest_shares and newest_paid_up:
             break
-        filing = known[end]
-        if filing.reserves is None or not filing.paid_up or not filing.face or filing.paid_up <= 0:
+    for filing in candidates:
+        if (day - filing.period_end).days > MAX_BOOK_AGE_DAYS:
+            break
+        if filing.reserves is None:
             continue
-        sf = factor_at(filing.available)
-        equity = filing.paid_up + filing.reserves
-        if sf is not None and equity > 0:
-            out["bvps"] = equity * filing.face / filing.paid_up * sf
-        break
+        shares = shares_today(filing, factor_at(filing.available)) or newest_shares
+        paid_up = filing.paid_up if filing.paid_up and filing.paid_up > 0 else newest_paid_up
+        if paid_up and shares:
+            equity = paid_up + filing.reserves
+            out["bvps"] = equity / shares if equity > 0 else None
+            break
     return out
 
 
@@ -175,13 +224,15 @@ def fundamental_panel(filings: dict[str, list[Filing]], signal_days: list[pd.Tim
             return float(value) if np.isfinite(value) else None
 
         known: dict[pd.Timestamp, Filing] = {}
+        annual: dict[pd.Timestamp, Filing] = {}
         pointer = 0
         for day in signal_days:
             limit = day - pd.Timedelta(days=extra_lag_days)
             while pointer < len(items) and items[pointer].available < limit:
-                known[items[pointer].period_end] = items[pointer]
+                item = items[pointer]
+                (annual if item.annual else known)[item.period_end] = item
                 pointer += 1
-            values = fundamentals_at(known, day, factor_at)
+            values = fundamentals_at(known, day, factor_at, annual)
             for key, value in values.items():
                 if value is not None:
                     frames[key].setdefault(symbol, {})[day] = value
