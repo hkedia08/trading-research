@@ -203,6 +203,13 @@ def test_reserves_mis_keyed_by_100x_are_repaired_or_ignored():
     assert out["bvps"] == pytest.approx(100.0)                      # unrepairable: older FY2015 book used
 
 
+def test_monthly_returns_keep_the_first_partial_month():
+    days = pd.to_datetime(["2009-05-04", "2009-05-29", "2009-06-30"])
+    acct = {"daily": pd.DataFrame({"equity": [fx.CAPITAL, fx.CAPITAL * 1.1, fx.CAPITAL * 1.21]}, index=days)}
+    rets = fx.monthly_returns({("W", "X", "pre_tax"): acct}, "W")["X"]
+    assert list(rets.round(6)) == [0.1, 0.1]
+
+
 def test_stability_is_negative_coefficient_of_variation():
     ends = pd.date_range("2018-03-31", periods=8, freq="QE")[::-1]
     values = [1.0, 2.0] * 4

@@ -1,196 +1,196 @@
 window,basis,a,b,correlation,months
-A_common,monthly returns,LV,LV,1.0,162
-A_common,monthly returns,LV,VAL,0.7315637445089453,162
-A_common,monthly returns,LV,QUAL,0.8823115876726605,162
-A_common,monthly returns,LV,COMBO,0.8730669895986674,162
-A_common,monthly returns,LV,V0 momentum,0.8044602993277781,162
-A_common,monthly returns,LV,NIFTYBEES buy-and-hold,0.9052739491112085,162
-A_common,monthly returns,LV,EW universe,0.8616162236205606,162
-A_common,monthly returns,VAL,LV,0.7315637445089453,162
-A_common,monthly returns,VAL,VAL,1.0,162
-A_common,monthly returns,VAL,QUAL,0.7701018795628211,162
-A_common,monthly returns,VAL,COMBO,0.8581245012127885,162
-A_common,monthly returns,VAL,V0 momentum,0.7770313487566769,162
-A_common,monthly returns,VAL,NIFTYBEES buy-and-hold,0.8148456565504354,162
-A_common,monthly returns,VAL,EW universe,0.9334859556352125,162
-A_common,monthly returns,QUAL,LV,0.8823115876726605,162
-A_common,monthly returns,QUAL,VAL,0.7701018795628211,162
-A_common,monthly returns,QUAL,QUAL,1.0,162
-A_common,monthly returns,QUAL,COMBO,0.896906034351072,162
-A_common,monthly returns,QUAL,V0 momentum,0.8518436182376276,162
-A_common,monthly returns,QUAL,NIFTYBEES buy-and-hold,0.8666047539309213,162
-A_common,monthly returns,QUAL,EW universe,0.8952746670669502,162
-A_common,monthly returns,COMBO,LV,0.8730669895986674,162
-A_common,monthly returns,COMBO,VAL,0.8581245012127885,162
-A_common,monthly returns,COMBO,QUAL,0.896906034351072,162
-A_common,monthly returns,COMBO,COMBO,1.0,162
-A_common,monthly returns,COMBO,V0 momentum,0.885088477946251,162
-A_common,monthly returns,COMBO,NIFTYBEES buy-and-hold,0.8651497105141349,162
-A_common,monthly returns,COMBO,EW universe,0.9026402467318319,162
-A_common,monthly returns,V0 momentum,LV,0.8044602993277781,162
-A_common,monthly returns,V0 momentum,VAL,0.7770313487566769,162
-A_common,monthly returns,V0 momentum,QUAL,0.8518436182376276,162
-A_common,monthly returns,V0 momentum,COMBO,0.885088477946251,162
-A_common,monthly returns,V0 momentum,V0 momentum,1.0,162
-A_common,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.786216255298412,162
-A_common,monthly returns,V0 momentum,EW universe,0.8952303046553541,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,LV,0.9052739491112085,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,VAL,0.8148456565504354,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,QUAL,0.8666047539309213,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,COMBO,0.8651497105141349,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.786216255298412,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,162
-A_common,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.8997356999876458,162
-A_common,monthly returns,EW universe,LV,0.8616162236205606,162
-A_common,monthly returns,EW universe,VAL,0.9334859556352125,162
-A_common,monthly returns,EW universe,QUAL,0.8952746670669502,162
-A_common,monthly returns,EW universe,COMBO,0.9026402467318319,162
-A_common,monthly returns,EW universe,V0 momentum,0.8952303046553541,162
-A_common,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.8997356999876458,162
-A_common,monthly returns,EW universe,EW universe,1.0,162
-A_common,monthly active returns vs EW universe,LV,LV,1.0,162
-A_common,monthly active returns vs EW universe,LV,VAL,-0.6185463008217728,162
-A_common,monthly active returns vs EW universe,LV,QUAL,0.722157117914203,162
-A_common,monthly active returns vs EW universe,LV,COMBO,0.6123509106088292,162
-A_common,monthly active returns vs EW universe,LV,V0 momentum,0.20138108185826004,162
-A_common,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.7673861317269154,162
-A_common,monthly active returns vs EW universe,VAL,LV,-0.6185463008217728,162
-A_common,monthly active returns vs EW universe,VAL,VAL,1.0,162
-A_common,monthly active returns vs EW universe,VAL,QUAL,-0.5955073700749944,162
-A_common,monthly active returns vs EW universe,VAL,COMBO,-0.17179645202294,162
-A_common,monthly active returns vs EW universe,VAL,V0 momentum,-0.3844257233513653,162
-A_common,monthly active returns vs EW universe,VAL,NIFTYBEES buy-and-hold,-0.4247736534211175,162
-A_common,monthly active returns vs EW universe,QUAL,LV,0.722157117914203,162
-A_common,monthly active returns vs EW universe,QUAL,VAL,-0.5955073700749944,162
-A_common,monthly active returns vs EW universe,QUAL,QUAL,1.0,162
-A_common,monthly active returns vs EW universe,QUAL,COMBO,0.6143764926381454,162
-A_common,monthly active returns vs EW universe,QUAL,V0 momentum,0.28551278214136216,162
-A_common,monthly active returns vs EW universe,QUAL,NIFTYBEES buy-and-hold,0.5714867438408531,162
-A_common,monthly active returns vs EW universe,COMBO,LV,0.6123509106088292,162
-A_common,monthly active returns vs EW universe,COMBO,VAL,-0.17179645202294,162
-A_common,monthly active returns vs EW universe,COMBO,QUAL,0.6143764926381454,162
-A_common,monthly active returns vs EW universe,COMBO,COMBO,1.0,162
-A_common,monthly active returns vs EW universe,COMBO,V0 momentum,0.41716253496199784,162
-A_common,monthly active returns vs EW universe,COMBO,NIFTYBEES buy-and-hold,0.48793032077693593,162
-A_common,monthly active returns vs EW universe,V0 momentum,LV,0.20138108185826004,162
-A_common,monthly active returns vs EW universe,V0 momentum,VAL,-0.3844257233513653,162
-A_common,monthly active returns vs EW universe,V0 momentum,QUAL,0.28551278214136216,162
-A_common,monthly active returns vs EW universe,V0 momentum,COMBO,0.41716253496199784,162
-A_common,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,162
-A_common,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,0.009233297905843822,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.7673861317269154,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,VAL,-0.4247736534211175,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,QUAL,0.5714867438408531,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,COMBO,0.48793032077693593,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,0.009233297905843822,162
-A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,162
-F_common,monthly returns,LV,LV,1.0,210
-F_common,monthly returns,LV,VAL,0.7285347361455213,210
-F_common,monthly returns,LV,QUAL,0.8755924678858835,210
-F_common,monthly returns,LV,COMBO,0.8659844220117067,210
-F_common,monthly returns,LV,V0 momentum,0.7597002646060558,210
-F_common,monthly returns,LV,NIFTYBEES buy-and-hold,0.9107939760002555,210
-F_common,monthly returns,LV,EW universe,0.8516129326649525,210
-F_common,monthly returns,VAL,LV,0.7285347361455213,210
-F_common,monthly returns,VAL,VAL,1.0,210
-F_common,monthly returns,VAL,QUAL,0.7677084527202312,210
-F_common,monthly returns,VAL,COMBO,0.8601382485606864,210
-F_common,monthly returns,VAL,V0 momentum,0.7716997854058214,210
-F_common,monthly returns,VAL,NIFTYBEES buy-and-hold,0.8090594122482033,210
-F_common,monthly returns,VAL,EW universe,0.9274334166503154,210
-F_common,monthly returns,QUAL,LV,0.8755924678858835,210
-F_common,monthly returns,QUAL,VAL,0.7677084527202312,210
-F_common,monthly returns,QUAL,QUAL,1.0,210
-F_common,monthly returns,QUAL,COMBO,0.8944785138399441,210
-F_common,monthly returns,QUAL,V0 momentum,0.8434968540596623,210
-F_common,monthly returns,QUAL,NIFTYBEES buy-and-hold,0.8598923919264766,210
-F_common,monthly returns,QUAL,EW universe,0.9002204387822416,210
-F_common,monthly returns,COMBO,LV,0.8659844220117067,210
-F_common,monthly returns,COMBO,VAL,0.8601382485606864,210
-F_common,monthly returns,COMBO,QUAL,0.8944785138399441,210
-F_common,monthly returns,COMBO,COMBO,1.0,210
-F_common,monthly returns,COMBO,V0 momentum,0.8750955389159748,210
-F_common,monthly returns,COMBO,NIFTYBEES buy-and-hold,0.8566395645823347,210
-F_common,monthly returns,COMBO,EW universe,0.9012547953137167,210
-F_common,monthly returns,V0 momentum,LV,0.7597002646060558,210
-F_common,monthly returns,V0 momentum,VAL,0.7716997854058214,210
-F_common,monthly returns,V0 momentum,QUAL,0.8434968540596623,210
-F_common,monthly returns,V0 momentum,COMBO,0.8750955389159748,210
-F_common,monthly returns,V0 momentum,V0 momentum,1.0,210
-F_common,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.7499091773994867,210
-F_common,monthly returns,V0 momentum,EW universe,0.8904857031550184,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,LV,0.9107939760002555,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,VAL,0.8090594122482033,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,QUAL,0.8598923919264766,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,COMBO,0.8566395645823347,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.7499091773994867,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,210
-F_common,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.8923921861166496,210
-F_common,monthly returns,EW universe,LV,0.8516129326649525,210
-F_common,monthly returns,EW universe,VAL,0.9274334166503154,210
-F_common,monthly returns,EW universe,QUAL,0.9002204387822416,210
-F_common,monthly returns,EW universe,COMBO,0.9012547953137167,210
-F_common,monthly returns,EW universe,V0 momentum,0.8904857031550184,210
-F_common,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.8923921861166496,210
-F_common,monthly returns,EW universe,EW universe,1.0,210
-F_common,monthly active returns vs EW universe,LV,LV,1.0,210
-F_common,monthly active returns vs EW universe,LV,VAL,-0.5271535646454238,210
-F_common,monthly active returns vs EW universe,LV,QUAL,0.6789639831045703,210
-F_common,monthly active returns vs EW universe,LV,COMBO,0.5591138905439483,210
-F_common,monthly active returns vs EW universe,LV,V0 momentum,0.0016647198832733063,210
-F_common,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.7992799697821517,210
-F_common,monthly active returns vs EW universe,VAL,LV,-0.5271535646454238,210
-F_common,monthly active returns vs EW universe,VAL,VAL,1.0,210
-F_common,monthly active returns vs EW universe,VAL,QUAL,-0.5580744118156213,210
-F_common,monthly active returns vs EW universe,VAL,COMBO,-0.05749562424502168,210
-F_common,monthly active returns vs EW universe,VAL,V0 momentum,-0.28212220804049326,210
-F_common,monthly active returns vs EW universe,VAL,NIFTYBEES buy-and-hold,-0.3620096413555875,210
-F_common,monthly active returns vs EW universe,QUAL,LV,0.6789639831045703,210
-F_common,monthly active returns vs EW universe,QUAL,VAL,-0.5580744118156213,210
-F_common,monthly active returns vs EW universe,QUAL,QUAL,1.0,210
-F_common,monthly active returns vs EW universe,QUAL,COMBO,0.5558502476739494,210
-F_common,monthly active returns vs EW universe,QUAL,V0 momentum,0.1745207534757877,210
-F_common,monthly active returns vs EW universe,QUAL,NIFTYBEES buy-and-hold,0.5336452674324611,210
-F_common,monthly active returns vs EW universe,COMBO,LV,0.5591138905439483,210
-F_common,monthly active returns vs EW universe,COMBO,VAL,-0.05749562424502168,210
-F_common,monthly active returns vs EW universe,COMBO,QUAL,0.5558502476739494,210
-F_common,monthly active returns vs EW universe,COMBO,COMBO,1.0,210
-F_common,monthly active returns vs EW universe,COMBO,V0 momentum,0.3369633853146182,210
-F_common,monthly active returns vs EW universe,COMBO,NIFTYBEES buy-and-hold,0.43934768035612215,210
-F_common,monthly active returns vs EW universe,V0 momentum,LV,0.0016647198832733063,210
-F_common,monthly active returns vs EW universe,V0 momentum,VAL,-0.28212220804049326,210
-F_common,monthly active returns vs EW universe,V0 momentum,QUAL,0.1745207534757877,210
-F_common,monthly active returns vs EW universe,V0 momentum,COMBO,0.3369633853146182,210
-F_common,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,210
-F_common,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,-0.171482729447905,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.7992799697821517,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,VAL,-0.3620096413555875,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,QUAL,0.5336452674324611,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,COMBO,0.43934768035612215,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,-0.171482729447905,210
-F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,210
-A_full,monthly returns,LV,LV,1.0,199
-A_full,monthly returns,LV,V0 momentum,0.8662401839530477,199
-A_full,monthly returns,LV,NIFTYBEES buy-and-hold,0.9231004512729448,199
-A_full,monthly returns,LV,EW universe,0.9032141087663436,199
-A_full,monthly returns,V0 momentum,LV,0.8662401839530477,199
-A_full,monthly returns,V0 momentum,V0 momentum,1.0,199
-A_full,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.8341451937015661,199
-A_full,monthly returns,V0 momentum,EW universe,0.9012629377347177,199
-A_full,monthly returns,NIFTYBEES buy-and-hold,LV,0.9231004512729448,199
-A_full,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.8341451937015661,199
-A_full,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,199
-A_full,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.9287464328035249,199
-A_full,monthly returns,EW universe,LV,0.9032141087663436,199
-A_full,monthly returns,EW universe,V0 momentum,0.9012629377347177,199
-A_full,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.9287464328035249,199
-A_full,monthly returns,EW universe,EW universe,1.0,199
-A_full,monthly active returns vs EW universe,LV,LV,1.0,199
-A_full,monthly active returns vs EW universe,LV,V0 momentum,0.3240234545003379,199
-A_full,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.7450896498707381,199
-A_full,monthly active returns vs EW universe,V0 momentum,LV,0.3240234545003379,199
-A_full,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,199
-A_full,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,0.1101476457073751,199
-A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.7450896498707381,199
-A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,0.1101476457073751,199
-A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,199
+A_common,monthly returns,COMBO,COMBO,1.0,163
+A_common,monthly returns,COMBO,EW universe,0.9035719838389331,163
+A_common,monthly returns,COMBO,LV,0.8817152974297346,163
+A_common,monthly returns,COMBO,NIFTYBEES buy-and-hold,0.8774093269186406,163
+A_common,monthly returns,COMBO,QUAL,0.9036648856262846,163
+A_common,monthly returns,COMBO,V0 momentum,0.8838844334637036,163
+A_common,monthly returns,COMBO,VAL,0.8710998592686052,163
+A_common,monthly returns,EW universe,COMBO,0.9035719838389331,163
+A_common,monthly returns,EW universe,EW universe,1.0,163
+A_common,monthly returns,EW universe,LV,0.8596999606849314,163
+A_common,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.9069553077650637,163
+A_common,monthly returns,EW universe,QUAL,0.9119920870325418,163
+A_common,monthly returns,EW universe,V0 momentum,0.8668530319835939,163
+A_common,monthly returns,EW universe,VAL,0.9376621825330284,163
+A_common,monthly returns,LV,COMBO,0.8817152974297346,163
+A_common,monthly returns,LV,EW universe,0.8596999606849314,163
+A_common,monthly returns,LV,LV,1.0,163
+A_common,monthly returns,LV,NIFTYBEES buy-and-hold,0.9105034448229605,163
+A_common,monthly returns,LV,QUAL,0.884531469674755,163
+A_common,monthly returns,LV,V0 momentum,0.8100031008110163,163
+A_common,monthly returns,LV,VAL,0.7515943997356,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,COMBO,0.8774093269186406,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.9069553077650637,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,LV,0.9105034448229605,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,QUAL,0.881342330841195,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.7880453599676148,163
+A_common,monthly returns,NIFTYBEES buy-and-hold,VAL,0.8351091994327582,163
+A_common,monthly returns,QUAL,COMBO,0.9036648856262846,163
+A_common,monthly returns,QUAL,EW universe,0.9119920870325418,163
+A_common,monthly returns,QUAL,LV,0.884531469674755,163
+A_common,monthly returns,QUAL,NIFTYBEES buy-and-hold,0.881342330841195,163
+A_common,monthly returns,QUAL,QUAL,1.0,163
+A_common,monthly returns,QUAL,V0 momentum,0.8391242120485469,163
+A_common,monthly returns,QUAL,VAL,0.7993289342302986,163
+A_common,monthly returns,V0 momentum,COMBO,0.8838844334637036,163
+A_common,monthly returns,V0 momentum,EW universe,0.8668530319835939,163
+A_common,monthly returns,V0 momentum,LV,0.8100031008110163,163
+A_common,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.7880453599676148,163
+A_common,monthly returns,V0 momentum,QUAL,0.8391242120485469,163
+A_common,monthly returns,V0 momentum,V0 momentum,1.0,163
+A_common,monthly returns,V0 momentum,VAL,0.7780958698890547,163
+A_common,monthly returns,VAL,COMBO,0.8710998592686052,163
+A_common,monthly returns,VAL,EW universe,0.9376621825330284,163
+A_common,monthly returns,VAL,LV,0.7515943997356,163
+A_common,monthly returns,VAL,NIFTYBEES buy-and-hold,0.8351091994327582,163
+A_common,monthly returns,VAL,QUAL,0.7993289342302986,163
+A_common,monthly returns,VAL,V0 momentum,0.7780958698890547,163
+A_common,monthly returns,VAL,VAL,1.0,163
+A_common,monthly active returns vs EW universe,COMBO,COMBO,1.0,163
+A_common,monthly active returns vs EW universe,COMBO,LV,0.7012213947033987,163
+A_common,monthly active returns vs EW universe,COMBO,NIFTYBEES buy-and-hold,0.5892886564544265,163
+A_common,monthly active returns vs EW universe,COMBO,QUAL,0.6616881215437381,163
+A_common,monthly active returns vs EW universe,COMBO,V0 momentum,0.5625624595934001,163
+A_common,monthly active returns vs EW universe,COMBO,VAL,-0.16146098276583803,163
+A_common,monthly active returns vs EW universe,LV,COMBO,0.7012213947033987,163
+A_common,monthly active returns vs EW universe,LV,LV,1.0,163
+A_common,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.8154939049522225,163
+A_common,monthly active returns vs EW universe,LV,QUAL,0.7497426345263257,163
+A_common,monthly active returns vs EW universe,LV,V0 momentum,0.42335979716471706,163
+A_common,monthly active returns vs EW universe,LV,VAL,-0.543939833596929,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,COMBO,0.5892886564544265,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.8154939049522225,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,QUAL,0.6243668017348154,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,0.24567096615408918,163
+A_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,VAL,-0.39135198610876876,163
+A_common,monthly active returns vs EW universe,QUAL,COMBO,0.6616881215437381,163
+A_common,monthly active returns vs EW universe,QUAL,LV,0.7497426345263257,163
+A_common,monthly active returns vs EW universe,QUAL,NIFTYBEES buy-and-hold,0.6243668017348154,163
+A_common,monthly active returns vs EW universe,QUAL,QUAL,1.0,163
+A_common,monthly active returns vs EW universe,QUAL,V0 momentum,0.3982976405384545,163
+A_common,monthly active returns vs EW universe,QUAL,VAL,-0.5717709430442862,163
+A_common,monthly active returns vs EW universe,V0 momentum,COMBO,0.5625624595934001,163
+A_common,monthly active returns vs EW universe,V0 momentum,LV,0.42335979716471706,163
+A_common,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,0.24567096615408918,163
+A_common,monthly active returns vs EW universe,V0 momentum,QUAL,0.3982976405384545,163
+A_common,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,163
+A_common,monthly active returns vs EW universe,V0 momentum,VAL,-0.3310333799636275,163
+A_common,monthly active returns vs EW universe,VAL,COMBO,-0.16146098276583803,163
+A_common,monthly active returns vs EW universe,VAL,LV,-0.543939833596929,163
+A_common,monthly active returns vs EW universe,VAL,NIFTYBEES buy-and-hold,-0.39135198610876876,163
+A_common,monthly active returns vs EW universe,VAL,QUAL,-0.5717709430442862,163
+A_common,monthly active returns vs EW universe,VAL,V0 momentum,-0.3310333799636275,163
+A_common,monthly active returns vs EW universe,VAL,VAL,1.0,163
+F_common,monthly returns,COMBO,COMBO,1.0,211
+F_common,monthly returns,COMBO,EW universe,0.8999670421385689,211
+F_common,monthly returns,COMBO,LV,0.8733246044349237,211
+F_common,monthly returns,COMBO,NIFTYBEES buy-and-hold,0.866734653292443,211
+F_common,monthly returns,COMBO,QUAL,0.8997884312073025,211
+F_common,monthly returns,COMBO,V0 momentum,0.8738699645659074,211
+F_common,monthly returns,COMBO,VAL,0.8697518050976312,211
+F_common,monthly returns,EW universe,COMBO,0.8999670421385689,211
+F_common,monthly returns,EW universe,EW universe,1.0,211
+F_common,monthly returns,EW universe,LV,0.849710437416851,211
+F_common,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.9001597585787783,211
+F_common,monthly returns,EW universe,QUAL,0.9124058638438227,211
+F_common,monthly returns,EW universe,V0 momentum,0.8632312443831589,211
+F_common,monthly returns,EW universe,VAL,0.9324357962944656,211
+F_common,monthly returns,LV,COMBO,0.8733246044349237,211
+F_common,monthly returns,LV,EW universe,0.849710437416851,211
+F_common,monthly returns,LV,LV,1.0,211
+F_common,monthly returns,LV,NIFTYBEES buy-and-hold,0.9139844801934521,211
+F_common,monthly returns,LV,QUAL,0.8783727928607875,211
+F_common,monthly returns,LV,V0 momentum,0.7647788867742824,211
+F_common,monthly returns,LV,VAL,0.7447281138403399,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,COMBO,0.866734653292443,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.9001597585787783,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,LV,0.9139844801934521,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,QUAL,0.8737168049749813,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.7506525906232603,211
+F_common,monthly returns,NIFTYBEES buy-and-hold,VAL,0.8273243567980709,211
+F_common,monthly returns,QUAL,COMBO,0.8997884312073025,211
+F_common,monthly returns,QUAL,EW universe,0.9124058638438227,211
+F_common,monthly returns,QUAL,LV,0.8783727928607875,211
+F_common,monthly returns,QUAL,NIFTYBEES buy-and-hold,0.8737168049749813,211
+F_common,monthly returns,QUAL,QUAL,1.0,211
+F_common,monthly returns,QUAL,V0 momentum,0.8326364246754521,211
+F_common,monthly returns,QUAL,VAL,0.7928513961802068,211
+F_common,monthly returns,V0 momentum,COMBO,0.8738699645659074,211
+F_common,monthly returns,V0 momentum,EW universe,0.8632312443831589,211
+F_common,monthly returns,V0 momentum,LV,0.7647788867742824,211
+F_common,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.7506525906232603,211
+F_common,monthly returns,V0 momentum,QUAL,0.8326364246754521,211
+F_common,monthly returns,V0 momentum,V0 momentum,1.0,211
+F_common,monthly returns,V0 momentum,VAL,0.7697643745316133,211
+F_common,monthly returns,VAL,COMBO,0.8697518050976312,211
+F_common,monthly returns,VAL,EW universe,0.9324357962944656,211
+F_common,monthly returns,VAL,LV,0.7447281138403399,211
+F_common,monthly returns,VAL,NIFTYBEES buy-and-hold,0.8273243567980709,211
+F_common,monthly returns,VAL,QUAL,0.7928513961802068,211
+F_common,monthly returns,VAL,V0 momentum,0.7697643745316133,211
+F_common,monthly returns,VAL,VAL,1.0,211
+F_common,monthly active returns vs EW universe,COMBO,COMBO,1.0,211
+F_common,monthly active returns vs EW universe,COMBO,LV,0.6448221143114246,211
+F_common,monthly active returns vs EW universe,COMBO,NIFTYBEES buy-and-hold,0.5302119908721484,211
+F_common,monthly active returns vs EW universe,COMBO,QUAL,0.6056382693093689,211
+F_common,monthly active returns vs EW universe,COMBO,V0 momentum,0.4719209821429035,211
+F_common,monthly active returns vs EW universe,COMBO,VAL,-0.05804886584840029,211
+F_common,monthly active returns vs EW universe,LV,COMBO,0.6448221143114246,211
+F_common,monthly active returns vs EW universe,LV,LV,1.0,211
+F_common,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.8320760651880944,211
+F_common,monthly active returns vs EW universe,LV,QUAL,0.7112094884286987,211
+F_common,monthly active returns vs EW universe,LV,V0 momentum,0.2253705083555581,211
+F_common,monthly active returns vs EW universe,LV,VAL,-0.47378569993437447,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,COMBO,0.5302119908721484,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.8320760651880944,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,QUAL,0.5838132081146176,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,0.047907140394405336,211
+F_common,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,VAL,-0.33950464354279825,211
+F_common,monthly active returns vs EW universe,QUAL,COMBO,0.6056382693093689,211
+F_common,monthly active returns vs EW universe,QUAL,LV,0.7112094884286987,211
+F_common,monthly active returns vs EW universe,QUAL,NIFTYBEES buy-and-hold,0.5838132081146176,211
+F_common,monthly active returns vs EW universe,QUAL,QUAL,1.0,211
+F_common,monthly active returns vs EW universe,QUAL,V0 momentum,0.28810465484549536,211
+F_common,monthly active returns vs EW universe,QUAL,VAL,-0.5375709261891226,211
+F_common,monthly active returns vs EW universe,V0 momentum,COMBO,0.4719209821429035,211
+F_common,monthly active returns vs EW universe,V0 momentum,LV,0.2253705083555581,211
+F_common,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,0.047907140394405336,211
+F_common,monthly active returns vs EW universe,V0 momentum,QUAL,0.28810465484549536,211
+F_common,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,211
+F_common,monthly active returns vs EW universe,V0 momentum,VAL,-0.25362824380479115,211
+F_common,monthly active returns vs EW universe,VAL,COMBO,-0.05804886584840029,211
+F_common,monthly active returns vs EW universe,VAL,LV,-0.47378569993437447,211
+F_common,monthly active returns vs EW universe,VAL,NIFTYBEES buy-and-hold,-0.33950464354279825,211
+F_common,monthly active returns vs EW universe,VAL,QUAL,-0.5375709261891226,211
+F_common,monthly active returns vs EW universe,VAL,V0 momentum,-0.25362824380479115,211
+F_common,monthly active returns vs EW universe,VAL,VAL,1.0,211
+A_full,monthly returns,EW universe,EW universe,1.0,200
+A_full,monthly returns,EW universe,LV,0.9025008247988108,200
+A_full,monthly returns,EW universe,NIFTYBEES buy-and-hold,0.9279817947234921,200
+A_full,monthly returns,EW universe,V0 momentum,0.9012609225876663,200
+A_full,monthly returns,LV,EW universe,0.9025008247988108,200
+A_full,monthly returns,LV,LV,1.0,200
+A_full,monthly returns,LV,NIFTYBEES buy-and-hold,0.9231020230480842,200
+A_full,monthly returns,LV,V0 momentum,0.8659273394662382,200
+A_full,monthly returns,NIFTYBEES buy-and-hold,EW universe,0.9279817947234921,200
+A_full,monthly returns,NIFTYBEES buy-and-hold,LV,0.9231020230480842,200
+A_full,monthly returns,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,200
+A_full,monthly returns,NIFTYBEES buy-and-hold,V0 momentum,0.8338167572615038,200
+A_full,monthly returns,V0 momentum,EW universe,0.9012609225876663,200
+A_full,monthly returns,V0 momentum,LV,0.8659273394662382,200
+A_full,monthly returns,V0 momentum,NIFTYBEES buy-and-hold,0.8338167572615038,200
+A_full,monthly returns,V0 momentum,V0 momentum,1.0,200
+A_full,monthly active returns vs EW universe,LV,LV,1.0,200
+A_full,monthly active returns vs EW universe,LV,NIFTYBEES buy-and-hold,0.7468647906195062,200
+A_full,monthly active returns vs EW universe,LV,V0 momentum,0.32513554047172616,200
+A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,LV,0.7468647906195062,200
+A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,NIFTYBEES buy-and-hold,1.0,200
+A_full,monthly active returns vs EW universe,NIFTYBEES buy-and-hold,V0 momentum,0.11243243355005637,200
+A_full,monthly active returns vs EW universe,V0 momentum,LV,0.32513554047172616,200
+A_full,monthly active returns vs EW universe,V0 momentum,NIFTYBEES buy-and-hold,0.11243243355005637,200
+A_full,monthly active returns vs EW universe,V0 momentum,V0 momentum,1.0,200

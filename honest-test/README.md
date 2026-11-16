@@ -1339,3 +1339,19 @@ fail-closed on bad bars, exchange calendars.
 * Independent GPT-6.1 Sol review: "Supports with caveats"; corrections applied, results unchanged.
 
 Details: [`intraday-research/README.md`](intraday-research/README.md).
+
+## India multi-factor research: low volatility, value, quality, combo (16 November 2026; 4 new trials, DSR count now 118)
+
+Pre-registered, AQR-style factor test on the point-in-time NSE top-200 universe (delisted names included), using
+NSE's own filings with their exchange broadcast timestamps as the point-in-time fundamentals (usable from 2008;
+value/quality/combo tested from May 2009, low volatility from 2006). Frozen costs, Indian capital-gains tax.
+
+* **Nothing passes (0/4):** every DSR is below 0.90. Low volatility (LV) and the combo pass every other holdout test.
+* **Holdout 2009–2022 after tax:** LV 15.2%/yr (max DD −30%), QUAL 14.6%, COMBO 16.3%, VAL 9.9% (DD −65%), versus
+  V0 momentum 17.4% (DD −44%) and NIFTYBEES 12.6% (DD −36%). LV over 2006–2022: 12.3% vs NIFTYBEES 10.5% and V0
+  9.6%, max DD −47% vs −60% / −73%.
+* Value's active returns are negatively correlated with momentum (−0.33); COMBO's Sharpe edge over V0 disappears
+  if filings are used 45 days later.
+* Independent GPT-6.1 Sol review: no verdict-changing defect; review fixes applied, verdicts unchanged.
+
+Details: [`india-factors-research/README.md`](india-factors-research/README.md).

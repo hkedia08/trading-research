@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-11-16T09:34:39.893349+00:00",
+  "created_utc": "2026-11-16T10:40:23.498135+00:00",
   "filing_rows_in_scope": 34445,
   "document_status": {
     "ok": 32602,
@@ -526,14 +526,54 @@
       "has_ep": 0.79,
       "has_bp": 0.789,
       "has_roe": 0.692,
-      "has_stability": 0.681
+      "has_stability": 0.681,
+      "has_all_fundamentals": 0.595
     },
     "still trading at end": {
       "names": 167.371,
       "has_ep": 0.855,
       "has_bp": 0.802,
       "has_roe": 0.756,
-      "has_stability": 0.76
+      "has_stability": 0.76,
+      "has_all_fundamentals": 0.667
+    }
+  },
+  "coverage_by_survival_company_month_weighted": {
+    "all months from 2007-10": {
+      "later stopped trading": {
+        "company_months": 4692,
+        "has_ep": 0.8286,
+        "has_bp": 0.8178,
+        "has_roe": 0.7455,
+        "has_stability": 0.7178,
+        "has_all_fundamentals": 0.6387
+      },
+      "still trading at end": {
+        "company_months": 38328,
+        "has_ep": 0.8563,
+        "has_bp": 0.798,
+        "has_roe": 0.7519,
+        "has_stability": 0.7753,
+        "has_all_fundamentals": 0.6759
+      }
+    },
+    "A_common holdout 2009-04..2022-10": {
+      "later stopped trading": {
+        "company_months": 4042,
+        "has_ep": 0.8434,
+        "has_bp": 0.8159,
+        "has_roe": 0.7603,
+        "has_stability": 0.8073,
+        "has_all_fundamentals": 0.7187
+      },
+      "still trading at end": {
+        "company_months": 27074,
+        "has_ep": 0.8455,
+        "has_bp": 0.7959,
+        "has_roe": 0.7546,
+        "has_stability": 0.7921,
+        "has_all_fundamentals": 0.7057
+      }
     }
   }
 }

@@ -462,7 +462,8 @@ def monthly_returns(accounts: dict, window: str) -> pd.DataFrame:
     for (wname, name, basis), acct in accounts.items():
         if wname == window and basis == "pre_tax" and not name.startswith("UTI"):
             equity = acct["daily"]["equity"]
-            month_end = pd.concat([pd.Series([CAPITAL], index=[equity.index[0] - pd.Timedelta(days=1)]), equity])
+            anchor = equity.index[0].to_period("M").to_timestamp() - pd.Timedelta(days=1)   # review fix
+            month_end = pd.concat([pd.Series([CAPITAL], index=[anchor]), equity])
             month_end = month_end.groupby(month_end.index.to_period("M")).last()
             series[name] = month_end.pct_change().iloc[1:]
     return pd.DataFrame(series)
@@ -549,6 +550,19 @@ def write_csv(path: Path, frame: pd.DataFrame) -> None:
     frame.to_csv(path, index=False)
 
 
+def survival_weighted(rows: pd.DataFrame) -> dict:
+    """Company-month-weighted input coverage per survival cohort, overall and for the A_common holdout."""
+    out = {}
+    columns = [c for c in rows.columns if c.startswith("has_")]
+    for label, sub in (("all months from 2007-10", rows),
+                       ("A_common holdout 2009-04..2022-10", rows[rows["signal_date"].between("2009-04-29",
+                                                                                              "2022-10-31")])):
+        out[label] = {group: {"company_months": int(g["names"].sum()),
+                              **{c: round(float((g[c] * g["names"]).sum() / g["names"].sum()), 4) for c in columns}}
+                      for group, g in sub.groupby("group")}
+    return out
+
+
 def audit_stage() -> None:
     """Coverage of every factor input per month-end, overall and for names that later stopped trading."""
     d, f, fund = load_inputs()
@@ -568,7 +582,9 @@ def audit_stage() -> None:
                 sub = inputs.loc[names]
                 split_rows.append({"signal_date": str(day.date()), "group": group, "names": len(names),
                                    **{f"has_{c}": float(sub[c].notna().mean()) for c in ("ep", "bp", "roe",
-                                                                                         "stability")}})
+                                                                                         "stability")},
+                                   "has_all_fundamentals": float(sub[["ep", "bp", "roe", "stability"]].notna()
+                                                                 .all(axis=1).mean())})
     records = fdata.load_records()
     status = records["doc_status"].value_counts(dropna=False).to_dict()
     ok = records[records["doc_status"] == "ok"]
@@ -593,6 +609,8 @@ def audit_stage() -> None:
         "coverage_by_year_mean": json.loads(by_year.round(3).to_json(orient="index")),
         "coverage_later_stopped_vs_still_trading_mean": (pd.DataFrame(split_rows).groupby("group")
                                                          .mean(numeric_only=True).round(3).to_dict(orient="index")),
+        # review fix: weight by company-months (the plain mean above averages monthly percentages)
+        "coverage_by_survival_company_month_weighted": survival_weighted(pd.DataFrame(split_rows)),
     }
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "data_coverage.json").write_text(json.dumps(audit, indent=2, default=str), "utf-8")
@@ -715,13 +733,38 @@ REGISTERED_STARTS: dict[str, str] = {"LV": "2006-03-31", "VAL": "2008-02-29", "Q
                                      "COMBO": "2009-04-29"}   # PREREGISTRATION.md section 4a (coverage gate)
 
 
+def correlations_stage() -> None:
+    """Recompute correlations.csv from the saved daily equity (review fix: first month no longer dropped)."""
+    daily = pd.read_csv(OUTPUT / "daily_equity.csv.gz", parse_dates=["date"])
+    accounts = {}
+    for (window, account, basis), g in daily.groupby(["window", "account", "basis"]):
+        accounts[(window, account, basis)] = {"daily": g.set_index("date")[["equity"]]}
+    # pre-tax A accounts are the F accounts (same start, same targets) truncated at the holdout end
+    for full, holdout in (("F_common", "A_common"), ("F_full", "A_full")):
+        for (window, account, basis), acct in list(accounts.items()):
+            if window == full and basis == "pre_tax":
+                accounts[(holdout, account, basis)] = {"daily": acct["daily"].loc[:HOLDOUT_END]}
+    windows_present = {k[0] for k in accounts}
+    for window in ("A_common", "A_full"):
+        if window not in windows_present:
+            raise SystemExit(f"daily_equity.csv.gz has no {window} accounts")
+    corr = pd.concat([correlations(accounts, w) for w in ("A_common", "F_common", "A_full") if w in windows_present],
+                     ignore_index=True)
+    write_csv(OUTPUT / "correlations.csv", corr)
+    print(corr[corr.basis.str.startswith("monthly active")].pivot_table(index=["window", "a"], columns="b",
+                                                                         values="correlation").round(2).to_string())
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--correlations", action="store_true", help="recompute correlations from daily_equity.csv.gz")
     ap.add_argument("--no-sensitivity", action="store_true")
     args = ap.parse_args()
     if args.audit:
         audit_stage()
+    elif args.correlations:
+        correlations_stage()
     else:
         run_stage(sensitivity=not args.no_sensitivity)
 
