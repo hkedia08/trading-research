@@ -219,6 +219,8 @@ def test_composite_requires_every_part_and_rank_breaks_ties_by_symbol():
     assert set(combo.index) == {"X", "Y", "Z"}
     assert combo.abs().max() == pytest.approx(0.0)
     assert list(fx.rank(pd.Series({"B": 1.0, "A": 1.0, "C": 2.0})).index) == ["C", "A", "B"]
+    named = pd.Series({"B": 1.0, "A": 2.0}).rename_axis("symbol")
+    assert list(fx.rank(named).index) == ["A", "B"]
 
 
 def test_winsorized_z_has_unit_scale():

@@ -312,7 +312,7 @@ def factor_scores(f: dict, fund: dict, day: pd.Timestamp, universe: list[str]) -
 
 def rank(scores: pd.Series) -> pd.Series:
     """Descending score, ties broken by symbol (deterministic)."""
-    frame = scores.rename("score").to_frame()
+    frame = scores.rename("score").rename_axis(None).to_frame()
     frame["symbol"] = frame.index
     return frame.sort_values(["score", "symbol"], ascending=[False, True], kind="stable")["score"]
 
