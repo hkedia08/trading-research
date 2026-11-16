@@ -1,0 +1,539 @@
+{
+  "created_utc": "2026-11-16T09:34:39.893349+00:00",
+  "filing_rows_in_scope": 34445,
+  "document_status": {
+    "ok": 32602,
+    "missing": 1769,
+    "error": 74
+  },
+  "documents_by_kind": {
+    "html": 19937,
+    "xbrl": 12665
+  },
+  "field_coverage_of_parsed_documents": {
+    "html": {
+      "eps_basic": 0.9794352209459798,
+      "paid_up_capital": 0.9864071826252696,
+      "face_value": 0.9898179264683754,
+      "reserves": 0.41706375081506747
+    },
+    "xbrl": {
+      "eps_basic": 0.996999605211212,
+      "paid_up_capital": 0.996999605211212,
+      "face_value": 0.996999605211212,
+      "reserves": 0.29743387287801026
+    }
+  },
+  "period_end_list_vs_document_mismatches": 82,
+  "filings_public_on_or_before_period_end": 0,
+  "public_lag_days_by_period_year": {
+    "2006": {
+      "count": 27.0,
+      "mean": 61.0,
+      "std": 32.0,
+      "min": 32.0,
+      "5%": 32.0,
+      "50%": 50.0,
+      "95%": 118.0,
+      "max": 156.0
+    },
+    "2007": {
+      "count": 1557.0,
+      "mean": 35.0,
+      "std": 23.0,
+      "min": 3.0,
+      "5%": 16.0,
+      "50%": 30.0,
+      "95%": 89.0,
+      "max": 228.0
+    },
+    "2008": {
+      "count": 1678.0,
+      "mean": 37.0,
+      "std": 27.0,
+      "min": 3.0,
+      "5%": 16.0,
+      "50%": 29.0,
+      "95%": 89.0,
+      "max": 280.0
+    },
+    "2009": {
+      "count": 1650.0,
+      "mean": 39.0,
+      "std": 30.0,
+      "min": 5.0,
+      "5%": 16.0,
+      "50%": 29.0,
+      "95%": 91.0,
+      "max": 547.0
+    },
+    "2010": {
+      "count": 1715.0,
+      "mean": 38.0,
+      "std": 22.0,
+      "min": 9.0,
+      "5%": 18.0,
+      "50%": 32.0,
+      "95%": 61.0,
+      "max": 240.0
+    },
+    "2011": {
+      "count": 1749.0,
+      "mean": 41.0,
+      "std": 21.0,
+      "min": 8.0,
+      "5%": 18.0,
+      "50%": 38.0,
+      "95%": 77.0,
+      "max": 239.0
+    },
+    "2012": {
+      "count": 1854.0,
+      "mean": 45.0,
+      "std": 26.0,
+      "min": 3.0,
+      "5%": 18.0,
+      "50%": 41.0,
+      "95%": 73.0,
+      "max": 423.0
+    },
+    "2013": {
+      "count": 1795.0,
+      "mean": 46.0,
+      "std": 19.0,
+      "min": 4.0,
+      "5%": 20.0,
+      "50%": 45.0,
+      "95%": 80.0,
+      "max": 262.0
+    },
+    "2014": {
+      "count": 1759.0,
+      "mean": 44.0,
+      "std": 19.0,
+      "min": 3.0,
+      "5%": 20.0,
+      "50%": 43.0,
+      "95%": 67.0,
+      "max": 351.0
+    },
+    "2015": {
+      "count": 2365.0,
+      "mean": 156.0,
+      "std": 178.0,
+      "min": 6.0,
+      "5%": 23.0,
+      "50%": 48.0,
+      "95%": 457.0,
+      "max": 862.0
+    },
+    "2016": {
+      "count": 2077.0,
+      "mean": 113.0,
+      "std": 133.0,
+      "min": 10.0,
+      "5%": 25.0,
+      "50%": 55.0,
+      "95%": 421.0,
+      "max": 785.0
+    },
+    "2017": {
+      "count": 1711.0,
+      "mean": 57.0,
+      "std": 28.0,
+      "min": 5.0,
+      "5%": 24.0,
+      "50%": 53.0,
+      "95%": 81.0,
+      "max": 511.0
+    },
+    "2018": {
+      "count": 1619.0,
+      "mean": 59.0,
+      "std": 29.0,
+      "min": 9.0,
+      "5%": 24.0,
+      "50%": 55.0,
+      "95%": 93.0,
+      "max": 304.0
+    },
+    "2019": {
+      "count": 1676.0,
+      "mean": 45.0,
+      "std": 24.0,
+      "min": 5.0,
+      "5%": 22.0,
+      "50%": 41.0,
+      "95%": 74.0,
+      "max": 247.0
+    },
+    "2020": {
+      "count": 1500.0,
+      "mean": 46.0,
+      "std": 23.0,
+      "min": 7.0,
+      "5%": 20.0,
+      "50%": 41.0,
+      "95%": 91.0,
+      "max": 157.0
+    },
+    "2021": {
+      "count": 1444.0,
+      "mean": 39.0,
+      "std": 19.0,
+      "min": 6.0,
+      "5%": 20.0,
+      "50%": 36.0,
+      "95%": 77.0,
+      "max": 286.0
+    },
+    "2022": {
+      "count": 1358.0,
+      "mean": 37.0,
+      "std": 17.0,
+      "min": 7.0,
+      "5%": 19.0,
+      "50%": 38.0,
+      "95%": 57.0,
+      "max": 470.0
+    },
+    "2023": {
+      "count": 1480.0,
+      "mean": 35.0,
+      "std": 12.0,
+      "min": 4.0,
+      "5%": 18.0,
+      "50%": 35.0,
+      "95%": 56.0,
+      "max": 170.0
+    },
+    "2024": {
+      "count": 1442.0,
+      "mean": 35.0,
+      "std": 14.0,
+      "min": 4.0,
+      "5%": 18.0,
+      "50%": 34.0,
+      "95%": 56.0,
+      "max": 220.0
+    },
+    "2025": {
+      "count": 1403.0,
+      "mean": 36.0,
+      "std": 17.0,
+      "min": 8.0,
+      "5%": 16.0,
+      "50%": 35.0,
+      "95%": 59.0,
+      "max": 286.0
+    },
+    "2026": {
+      "count": 743.0,
+      "mean": 35.0,
+      "std": 19.0,
+      "min": 8.0,
+      "5%": 15.0,
+      "50%": 31.0,
+      "95%": 58.0,
+      "max": 197.0
+    }
+  },
+  "symbols_with_any_usable_filing": 865,
+  "gate_starts": {
+    "LV": "2006-03-31",
+    "VAL": "2008-02-29",
+    "QUAL": "2009-04-29",
+    "COMBO": "2009-04-29"
+  },
+  "coverage_by_year_mean": {
+    "2006": {
+      "eligible": 168.4,
+      "has_ep": 0.0,
+      "has_bp": 0.0,
+      "has_roe": 0.0,
+      "has_stability": 0.0,
+      "has_low_vol": 168.4,
+      "has_momentum": 168.4,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.0,
+      "coverage_QUAL": 0.0,
+      "coverage_COMBO": 0.0
+    },
+    "2007": {
+      "eligible": 169.833,
+      "has_ep": 1.833,
+      "has_bp": 85.667,
+      "has_roe": 1.333,
+      "has_stability": 0.0,
+      "has_low_vol": 169.833,
+      "has_momentum": 169.833,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.008,
+      "coverage_QUAL": 0.0,
+      "coverage_COMBO": 0.0
+    },
+    "2008": {
+      "eligible": 141.75,
+      "has_ep": 127.917,
+      "has_bp": 121.333,
+      "has_roe": 118.417,
+      "has_stability": 2.083,
+      "has_low_vol": 141.75,
+      "has_momentum": 141.75,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.832,
+      "coverage_QUAL": 0.018,
+      "coverage_COMBO": 0.018
+    },
+    "2009": {
+      "eligible": 156.417,
+      "has_ep": 142.167,
+      "has_bp": 135.917,
+      "has_roe": 134.083,
+      "has_stability": 131.333,
+      "has_low_vol": 156.417,
+      "has_momentum": 156.417,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.858,
+      "coverage_QUAL": 0.794,
+      "coverage_COMBO": 0.794
+    },
+    "2010": {
+      "eligible": 189.833,
+      "has_ep": 172.833,
+      "has_bp": 166.333,
+      "has_roe": 163.917,
+      "has_stability": 168.583,
+      "has_low_vol": 189.833,
+      "has_momentum": 189.833,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.863,
+      "coverage_QUAL": 0.846,
+      "coverage_COMBO": 0.846
+    },
+    "2011": {
+      "eligible": 191.5,
+      "has_ep": 172.75,
+      "has_bp": 164.0,
+      "has_roe": 159.417,
+      "has_stability": 164.833,
+      "has_low_vol": 191.5,
+      "has_momentum": 191.5,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.835,
+      "coverage_QUAL": 0.795,
+      "coverage_COMBO": 0.793
+    },
+    "2012": {
+      "eligible": 196.167,
+      "has_ep": 178.75,
+      "has_bp": 164.5,
+      "has_roe": 160.917,
+      "has_stability": 173.417,
+      "has_low_vol": 196.167,
+      "has_momentum": 196.167,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.824,
+      "coverage_QUAL": 0.801,
+      "coverage_COMBO": 0.8
+    },
+    "2013": {
+      "eligible": 194.083,
+      "has_ep": 174.75,
+      "has_bp": 160.167,
+      "has_roe": 159.0,
+      "has_stability": 172.5,
+      "has_low_vol": 194.083,
+      "has_momentum": 194.083,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.816,
+      "coverage_QUAL": 0.811,
+      "coverage_COMBO": 0.803
+    },
+    "2014": {
+      "eligible": 195.25,
+      "has_ep": 171.5,
+      "has_bp": 165.5,
+      "has_roe": 164.583,
+      "has_stability": 169.833,
+      "has_low_vol": 195.25,
+      "has_momentum": 195.25,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.84,
+      "coverage_QUAL": 0.83,
+      "coverage_COMBO": 0.826
+    },
+    "2015": {
+      "eligible": 194.583,
+      "has_ep": 168.417,
+      "has_bp": 163.167,
+      "has_roe": 161.0,
+      "has_stability": 165.833,
+      "has_low_vol": 194.583,
+      "has_momentum": 194.583,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.823,
+      "coverage_QUAL": 0.811,
+      "coverage_COMBO": 0.805
+    },
+    "2016": {
+      "eligible": 192.833,
+      "has_ep": 166.333,
+      "has_bp": 160.5,
+      "has_roe": 155.583,
+      "has_stability": 162.75,
+      "has_low_vol": 192.833,
+      "has_momentum": 192.833,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.814,
+      "coverage_QUAL": 0.785,
+      "coverage_COMBO": 0.779
+    },
+    "2017": {
+      "eligible": 193.0,
+      "has_ep": 156.667,
+      "has_bp": 145.917,
+      "has_roe": 133.333,
+      "has_stability": 151.833,
+      "has_low_vol": 193.0,
+      "has_momentum": 193.0,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.688,
+      "coverage_QUAL": 0.672,
+      "coverage_COMBO": 0.654
+    },
+    "2018": {
+      "eligible": 194.333,
+      "has_ep": 119.75,
+      "has_bp": 129.917,
+      "has_roe": 95.333,
+      "has_stability": 115.0,
+      "has_low_vol": 194.333,
+      "has_momentum": 194.333,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.478,
+      "coverage_QUAL": 0.471,
+      "coverage_COMBO": 0.453
+    },
+    "2019": {
+      "eligible": 195.417,
+      "has_ep": 131.75,
+      "has_bp": 127.083,
+      "has_roe": 110.083,
+      "has_stability": 97.583,
+      "has_low_vol": 195.417,
+      "has_momentum": 195.417,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.566,
+      "coverage_QUAL": 0.418,
+      "coverage_COMBO": 0.418
+    },
+    "2020": {
+      "eligible": 183.75,
+      "has_ep": 148.083,
+      "has_bp": 138.333,
+      "has_roe": 122.833,
+      "has_stability": 126.5,
+      "has_low_vol": 183.75,
+      "has_momentum": 183.75,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.666,
+      "coverage_QUAL": 0.576,
+      "coverage_COMBO": 0.575
+    },
+    "2021": {
+      "eligible": 191.917,
+      "has_ep": 179.5,
+      "has_bp": 150.25,
+      "has_roe": 148.083,
+      "has_stability": 152.667,
+      "has_low_vol": 191.917,
+      "has_momentum": 191.917,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.766,
+      "coverage_QUAL": 0.666,
+      "coverage_COMBO": 0.662
+    },
+    "2022": {
+      "eligible": 192.917,
+      "has_ep": 162.333,
+      "has_bp": 155.0,
+      "has_roe": 137.417,
+      "has_stability": 154.75,
+      "has_low_vol": 192.917,
+      "has_momentum": 192.917,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.705,
+      "coverage_QUAL": 0.679,
+      "coverage_COMBO": 0.67
+    },
+    "2023": {
+      "eligible": 196.75,
+      "has_ep": 162.667,
+      "has_bp": 155.333,
+      "has_roe": 133.417,
+      "has_stability": 151.0,
+      "has_low_vol": 196.75,
+      "has_momentum": 196.75,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.674,
+      "coverage_QUAL": 0.622,
+      "coverage_COMBO": 0.619
+    },
+    "2024": {
+      "eligible": 195.167,
+      "has_ep": 187.667,
+      "has_bp": 149.75,
+      "has_roe": 149.417,
+      "has_stability": 173.667,
+      "has_low_vol": 195.167,
+      "has_momentum": 195.167,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.763,
+      "coverage_QUAL": 0.7,
+      "coverage_COMBO": 0.694
+    },
+    "2025": {
+      "eligible": 189.333,
+      "has_ep": 181.0,
+      "has_bp": 148.417,
+      "has_roe": 148.583,
+      "has_stability": 176.417,
+      "has_low_vol": 189.333,
+      "has_momentum": 189.333,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.775,
+      "coverage_QUAL": 0.763,
+      "coverage_COMBO": 0.754
+    },
+    "2026": {
+      "eligible": 191.4,
+      "has_ep": 182.8,
+      "has_bp": 162.4,
+      "has_roe": 163.6,
+      "has_stability": 175.5,
+      "has_low_vol": 191.4,
+      "has_momentum": 191.4,
+      "coverage_LV": 1.0,
+      "coverage_VAL": 0.845,
+      "coverage_QUAL": 0.825,
+      "coverage_COMBO": 0.815
+    }
+  },
+  "coverage_later_stopped_vs_still_trading_mean": {
+    "later stopped trading": {
+      "names": 23.343,
+      "has_ep": 0.79,
+      "has_bp": 0.789,
+      "has_roe": 0.692,
+      "has_stability": 0.681
+    },
+    "still trading at end": {
+      "names": 167.371,
+      "has_ep": 0.855,
+      "has_bp": 0.802,
+      "has_roe": 0.756,
+      "has_stability": 0.76
+    }
+  }
+}

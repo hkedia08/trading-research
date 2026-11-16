@@ -255,7 +255,7 @@ def parse_result_html(content: bytes) -> dict[str, Any]:
     """Fields from NSE's old-format (2005-2017) structured result page. Amounts as printed (usually INR lakh;
     ``units`` keeps the header); EPS and face value in INR per share."""
     head = content[:4096].lower()
-    if b"financial results" not in content.lower() or b"<html" not in head and b"<!doctype" not in head:
+    if b"financial results" not in content.lower() or (b"<html" not in head and b"<!doctype" not in head):
         raise ValueError("not an NSE financial results page")
     pairs = html_pairs(content)
     labels = [(re.sub(r"\s+", " ", k).strip().lower(), v) for k, v in pairs]
@@ -357,6 +357,12 @@ def parse_result_xbrl(content: bytes) -> dict[str, Any]:
               and (c["endDate"] == period_end or c["instant"] == period_end)]
     others += [ref for ref, d in ends.items() if d == period_end and ref != quarter_ref and ref not in others]
     out["reserves"] = pick(("ReserveExcludingRevaluationReserves",), [quarter_ref, *instants, *others])
+    year_refs = []
+    for ref, d in ends.items():
+        start = _day(facts.get(("DateOfStartOfReportingPeriod", ref))) or contexts.get(ref, {}).get("startDate")
+        if d == period_end and start is not None and 330 <= (period_end - start).days <= 400:
+            year_refs.append(ref)
+    out["eps_annual"] = pick(XBRL_DURATION["eps_basic"], year_refs) if year_refs else None
     out["quarter_facts"] = {n: v for (n, ref), v in facts.items() if ref == quarter_ref and _number(v) is not None}
     return out
 
@@ -542,8 +548,8 @@ def unit_scale(units: str | None) -> float | None:
     return None
 
 
-RECORD_FIELDS = ("eps_basic", "net_profit", "revenue", "total_income", "face_value", "paid_up_capital",
-                 "reserves", "equity", "total_assets", "borrowings_current", "borrowings_noncurrent")
+RECORD_FIELDS = ("eps_basic", "eps_annual", "net_profit", "revenue", "total_income", "face_value",
+                 "paid_up_capital", "reserves", "equity", "total_assets", "borrowings_current", "borrowings_noncurrent")
 INR_FIELDS = ("net_profit", "revenue", "total_income", "paid_up_capital", "reserves", "equity", "total_assets",
               "borrowings_current", "borrowings_noncurrent")
 

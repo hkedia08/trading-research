@@ -65,6 +65,19 @@ def test_parse_result_xbrl_picks_quarter_not_year_to_date():
     assert out["reserves"] == 500
 
 
+def test_parse_result_xbrl_reads_full_year_eps_from_fourth_quarter_filing():
+    q4 = (XBRL.replace(b"2019-10-01", b"2020-01-01").replace(b"2019-12-31", b"2020-03-31")
+          .replace(b"2019-04-01", b"2019-04-01"))
+    q4 = q4.replace(b'<f:ReserveExcludingRevaluationReserves contextRef="FourD">',
+                    b'<f:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="FourD">30.5'
+                    b'</f:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations>'
+                    b'<f:ReserveExcludingRevaluationReserves contextRef="FourD">')
+    out = fd.parse_result_xbrl(q4)
+    assert out["period_end"] == "2020-03-31" and out["eps_basic"] == pytest.approx(9.57)
+    assert out["eps_annual"] == pytest.approx(30.5)
+    assert fd.parse_result_xbrl(XBRL)["eps_annual"] is None       # nine-month context is not a year
+
+
 def test_parse_result_xbrl_rejects_entities():
     with pytest.raises(ValueError):
         fd.parse_result_xbrl(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><x/>')
@@ -169,6 +182,25 @@ def test_filings_by_symbol_splits_quarterly_annual_and_drops_zero_reserves():
     assert [(f.period_end.date().isoformat(), f.annual, f.reserves) for f in items] == [
         ("2010-03-31", True, 50.0), ("2010-06-30", False, None)]
     assert fx.filings_by_symbol(records, pd.Timestamp("2010-06-30"))["A"][-1].annual
+
+
+def test_share_count_prefers_profit_over_eps_when_capital_fields_disagree():
+    bad = fx.Filing(pd.Timestamp("2014-05-09"), pd.Timestamp("2014-03-31"), "1", 34.89, 200000.0, 32110.0, 1.0,
+                    net_profit=54402.4e6, annual=True)
+    assert fx.shares_today(bad, 1.0) == pytest.approx(54402.4e6 / 34.89)
+    good = fx.Filing(pd.Timestamp("2014-05-09"), pd.Timestamp("2014-03-31"), "1", 10.0, 1000.0, 10.0, 1.0,
+                     net_profit=1050.0)
+    assert fx.shares_today(good, 0.5) == pytest.approx(200.0)       # 100 shares then, 2:1 split since
+
+
+def test_reserves_mis_keyed_by_100x_are_repaired_or_ignored():
+    a1 = fx.Filing(pd.Timestamp("2015-05-01"), pd.Timestamp("2015-03-31"), "1", 10.0, 100.0, 10.0, 900.0, annual=True)
+    a2 = fx.Filing(pd.Timestamp("2016-05-01"), pd.Timestamp("2016-03-31"), "2", 10.0, 100.0, 10.0, 9.5, annual=True)
+    out = fx.fundamentals_at({}, pd.Timestamp("2016-06-30"), lambda _: 1.0, {a1.period_end: a1, a2.period_end: a2})
+    assert out["bvps"] == pytest.approx((100 + 950) / 10)           # crore keyed as lakh -> x100
+    a3 = fx.Filing(pd.Timestamp("2016-05-01"), pd.Timestamp("2016-03-31"), "2", 10.0, 100.0, 10.0, 1.0, annual=True)
+    out = fx.fundamentals_at({}, pd.Timestamp("2016-06-30"), lambda _: 1.0, {a1.period_end: a1, a3.period_end: a3})
+    assert out["bvps"] == pytest.approx(100.0)                      # unrepairable: older FY2015 book used
 
 
 def test_stability_is_negative_coefficient_of_variation():

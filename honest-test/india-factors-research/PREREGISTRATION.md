@@ -1,13 +1,11 @@
 # India multi-factor research round — pre-registration
 
-> **DRAFT (work in progress, not yet final):** §4a coverage numbers and §5 factor starts are still
-> placeholders; the final version replaces this note before any evaluation run.
-
 Written **16 November 2026, before any factor portfolio performance was computed**, and committed to Git
 before the evaluation run (the commit hash is the proof of ordering). Before this file was committed only
-the fundamentals download (`india_factors_data.py`) and a **coverage audit** (`india_factors.py --audit`:
-how many top-200 names have each factor input at each month-end — no portfolio returns, no factor returns,
-no information coefficients) were run. Research only: production (`trading_system/strategies`, risk limits,
+the fundamentals download (`india_factors_data.py`), a **coverage audit** (`india_factors.py --audit`:
+how many top-200 names have each factor input at each month-end) and an inspection of raw input values
+(E/P, B/P, ROE, stability quantiles and extremes at four dates, which exposed the data-entry errors in §4a)
+were run — no portfolio returns, no factor returns, no information coefficients. Research only: production (`trading_system/strategies`, risk limits,
 `var\` state), the forward runners/ledgers (`india-forward`, `india-forward-v4`, `us-forward`) and their
 amendment pins are not touched. If something passes, the output is a written recommendation for a **forward
 paper test**; the user decides.
@@ -88,7 +86,10 @@ re-downloaded). See `india-momentum-v2-research/PREREGISTRATION.md` §4–§4a.
 * **Source.** `/api/corporates-financial-results?period=Quarterly` lists every quarterly result a company
   filed since 2005 with the **exchange broadcast timestamp** and a link to the filed numbers — a structured
   HTML page (2005–2017) or the XBRL instance (2018 – Dec-2024 quarter). From the March-2025 quarter results
-  are filed as SEBI's *Integrated Filing (Financials)* (`/api/integrated-filing-results`, XBRL).
+  are filed as SEBI's *Integrated Filing (Financials)* (`/api/integrated-filing-results`, XBRL). In the HTML
+  era NSE lists the **March quarter only as an annual (cumulative) result**, and reserves (book value) are
+  reported with annual results, so standalone **annual** results (`period=Annual`, fiscal years ending up to
+  2019-03-31) are also used; from 2018 the March-quarter XBRL also reports the full year (used likewise).
 * **Point in time.** A filing's public time = the **latest** of the timestamps NSE gives for the row
   (broadcast, dissemination, filing/creation; revisions: also the revision time), in IST. It is usable for a
   signal at a month-end close **only if that timestamp's calendar date is strictly before the signal date**
@@ -109,7 +110,52 @@ re-downloaded). See `india-momentum-v2-research/PREREGISTRATION.md` §4–§4a.
 
 ### 4a. Coverage audit and data rules fixed before any performance
 
-COVERAGE_PLACEHOLDER
+From `data_coverage.json` / `coverage_by_month.csv` (`india_factors.py --audit`; no returns were computed):
+
+* **Documents.** 34,445 standalone quarterly/annual filings in scope with a public timestamp: 32,602
+  parsed (19,937 HTML, 12,665 XBRL), 1,769 no longer served by NSE (HTTP 404), 74 empty/unparseable. 865 of
+  the 895 symbols have at least one usable filing. **No filing has a public timestamp on or before its own
+  period end.** Median public lag 29–55 days after the period end by year (95th percentile 56–93 days,
+  except 2015–16 where Ind-AS restated comparatives were re-filed a year later; those restatements are used
+  only from their own public date). 82 filings' list period end differs from the document's; the document's
+  is used.
+* **Data errors found by inspecting input values (not returns) and the rules fixed for them:**
+  1. Fourth quarters: when exactly one quarter of a fiscal year has no quarterly filing, its EPS = annual EPS
+     − the other three quarters (split-adjusted; approximate when the share count changed in the year).
+  2. Book value: reserves come from quarterly or annual filings; a reserves value of 0 is "not reported"
+     (missing). Book per share = (paid-up capital + reserves) / shares, shares = paid-up / face value, but
+     **net profit / basic EPS of the same filing** when the capital fields are blank/zero or disagree with it
+     by more than 1.5x (e.g. HDFC FY2014 keyed face value 32,110; Vedanta FY2019 face value 372). Paid-up
+     capital and shares fall back to the newest public filing that has them.
+  3. Reserves keyed in crore under a "Rs. in lakhs" header (common in FY2016–17 annual pages, e.g. HDFC,
+     TCS): positive reserves below 1/20 of the company's largest accepted reserves of the previous 3 years
+     are multiplied by 100 if that lands within 0.5x–3x of that maximum, otherwise ignored (the next older
+     accepted book value within 550 days is used).
+  4. Implausible inputs are missing: E/P outside [−1, 1], B/P outside [0.01, 5], ROE outside [−100%, 200%].
+* **Coverage** (share of the eligible universe, ~190 names, with every input of the factor; yearly mean / min):
+
+  | Year | VAL | QUAL | COMBO |
+  |---|---|---|---|
+  | 2008 | 0.83 / 0.68 | 0.02 / 0.00 | 0.02 / 0.00 |
+  | 2009 | 0.86 / 0.83 | 0.79 / 0.64 | 0.79 / 0.64 |
+  | 2010–2015 | 0.82–0.86 / ≥0.77 | 0.79–0.85 / ≥0.76 | 0.79–0.85 / ≥0.75 |
+  | 2016 | 0.81 / 0.77 | 0.79 / 0.73 | 0.78 / 0.73 |
+  | 2017 | 0.69 / 0.51 | 0.67 / 0.53 | 0.65 / 0.49 |
+  | 2018 | 0.48 / 0.36 | 0.47 / 0.35 | 0.45 / 0.35 |
+  | 2019 | 0.57 / 0.36 | 0.42 / 0.34 | 0.42 / 0.34 |
+  | 2020 | 0.67 / 0.52 | 0.58 / 0.37 | 0.58 / 0.37 |
+  | 2021–2023 | 0.67–0.77 / ≥0.46 | 0.62–0.68 / ≥0.44 | 0.62–0.67 / ≥0.43 |
+  | 2024–2026 | 0.76–0.84 / ≥0.69 | 0.70–0.82 / ≥0.63 | 0.69–0.81 / ≥0.63 |
+
+  The 2017–2020 hole is NSE's: during the HTML→XBRL transition many quarters (e.g. TCS Mar-2018 and Jun-2018)
+  are listed with no document at all. In such months a factor portfolio is chosen from the names that have
+  every input (never fewer than ~65). **Survivorship check:** names that later stopped trading have slightly
+  lower coverage than survivors (E/P 79% vs 86%, B/P 79% vs 80%, ROE 69% vs 76%, stability 68% vs 76%), so
+  missing filings mildly flatter the fundamental factors (failing companies are under-represented).
+* **Coverage gate and starts.** A factor starts at the first month-end at which its coverage is >= 80%:
+  LV 2006-03-31 (prices only; first fill 2006-04-03), VAL 2008-02-29, QUAL and COMBO 2009-04-29. **A_common
+  therefore runs from the first fill after the 2009-04-29 signal to 2022-11-30 (~13.6 years)** and A_full
+  (LV only) from 2006-04-03. VAL's 2008-02 start only sets its buffer state before A_common.
 
 ## 5. Factor definitions (fixed; each run once)
 
@@ -145,7 +191,8 @@ buy-and-hold (Nifty 50 TRI proxy), **EW universe** (equal weight in every name o
 rebalanced monthly — the factor-neutral reference for active returns), and on window C the **UTI Nifty200
 Momentum 30 index fund (Direct)**.
 
-Starts (from the coverage gate, §4a): STARTS_PLACEHOLDER
+Starts (from the coverage gate, §4a): LV 2006-03-31, VAL 2008-02-29, QUAL 2009-04-29, COMBO 2009-04-29
+(signal dates; `india_factors.REGISTERED_STARTS`).
 
 ## 6. Costs and tax
 

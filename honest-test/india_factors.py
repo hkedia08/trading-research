@@ -54,6 +54,9 @@ QUARTER_GAP_DAYS = (80, 100)             # consecutive quarters
 MAX_BOOK_AGE_DAYS = 550                  # book equity from a filing whose period ended <= 550 days earlier
 WINSOR = (0.025, 0.975)
 COVERAGE_GATE = 0.80                     # a factor starts at the first month-end with >= 80% coverage
+SHARE_CHECK_RATIO = 1.5                  # paid-up/face vs profit/EPS share counts must agree within 1.5x
+RESERVES_JUMP = 20.0                     # positive reserves < 1/20 of the 3-year max accepted: mis-keyed units
+PLAUSIBLE = {"ep": (-1.0, 1.0), "bp": (0.01, 5.0), "roe": (-1.0, 2.0)}   # outside -> missing (data errors)
 EXTRA_LAG_DAYS = 0                       # sensitivity: additional days before a filing may be used
 LOOKAHEAD_CUTOFFS = (pd.Timestamp("2014-12-31"), pd.Timestamp("2022-11-30"))
 FACTOR_NAMES = {"LV": "low volatility (252-session)", "VAL": "value (E/P + B/P)",
@@ -113,9 +116,14 @@ def filings_by_symbol(records: pd.DataFrame, cutoff: pd.Timestamp | None = None)
     out: dict[str, list[Filing]] = {}
     for row in ok.sort_values(["symbol", "available_day", "seq"]).itertuples(index=False):
         reserves = _finite(row.reserves)
-        out.setdefault(row.symbol, []).append(Filing(
-            row.available_day, row.end, str(row.seq), _finite(row.eps_basic), _finite(row.paid_up_capital),
-            _finite(row.face_value), reserves if reserves else None, _finite(row.net_profit), bool(row.is_annual)))
+        filing = Filing(row.available_day, row.end, str(row.seq), _finite(row.eps_basic), _finite(row.paid_up_capital),
+                        _finite(row.face_value), reserves if reserves else None, _finite(row.net_profit),
+                        bool(row.is_annual))
+        out.setdefault(row.symbol, []).append(filing)
+        annual_eps = _finite(getattr(row, "eps_annual", None))
+        if not filing.annual and annual_eps is not None:      # fourth-quarter XBRL also reports the full year
+            out[row.symbol].append(Filing(filing.available, filing.period_end, filing.seq, annual_eps,
+                                          filing.paid_up, filing.face, filing.reserves, None, True))
     return out
 
 
@@ -125,15 +133,19 @@ def consecutive(ends: list[pd.Timestamp]) -> bool:
 
 
 def shares_today(filing: Filing, sf: float | None) -> float | None:
-    """Share count on the split-adjusted basis of today's price: paid-up capital / face value, else (when the
-    company left those blank or zero) net profit / basic EPS of the same filing."""
+    """Share count on the split-adjusted basis of today's price: paid-up capital / face value; net profit /
+    basic EPS of the same filing when those are blank/zero or disagree with it by more than 1.5x (companies
+    sometimes mis-key the capital fields, e.g. HDFC FY2014 face value 32,110)."""
     if sf is None or sf <= 0:
         return None
-    if filing.paid_up and filing.face and filing.paid_up > 0 and filing.face > 0:
-        return filing.paid_up / filing.face / sf
-    if filing.net_profit and filing.eps and filing.net_profit / filing.eps > 0:
-        return filing.net_profit / filing.eps / sf
-    return None
+    by_capital = (filing.paid_up / filing.face if filing.paid_up and filing.face and filing.paid_up > 0
+                  and filing.face > 0 else None)
+    by_profit = (filing.net_profit / filing.eps if filing.net_profit and filing.eps and abs(filing.eps) >= 0.01
+                 and filing.net_profit / filing.eps > 0 else None)
+    if by_capital and by_profit and not 1 / SHARE_CHECK_RATIO <= by_capital / by_profit <= SHARE_CHECK_RATIO:
+        return by_profit / sf
+    shares = by_capital or by_profit
+    return shares / sf if shares else None
 
 
 def quarterly_eps(known: dict[pd.Timestamp, Filing], annual: dict[pd.Timestamp, Filing], factor_at) -> dict:
@@ -190,15 +202,28 @@ def fundamentals_at(known: dict[pd.Timestamp, Filing], day: pd.Timestamp, factor
         newest_paid_up = newest_paid_up or (filing.paid_up if filing.paid_up and filing.paid_up > 0 else None)
         if newest_shares and newest_paid_up:
             break
+    valid_reserves: dict[int, float] = {}
+    accepted: list[tuple[pd.Timestamp, float]] = []
+    for filing in sorted([*known.values(), *annual.values()], key=lambda f: (f.period_end, f.available)):
+        if filing.reserves is None:
+            continue
+        value = filing.reserves
+        recent = [v for end, v in accepted if (filing.period_end - end).days <= 3 * 366 and v > 0]
+        if value > 0 and recent and value < max(recent) / RESERVES_JUMP:
+            if not 0.5 <= value * 100 / max(recent) <= 3.0:
+                continue
+            value *= 100                    # crore keyed under a 'Rs. in lakhs' header (common FY2016-17)
+        valid_reserves[id(filing)] = value
+        accepted.append((filing.period_end, value))
     for filing in candidates:
         if (day - filing.period_end).days > MAX_BOOK_AGE_DAYS:
             break
-        if filing.reserves is None:
+        if filing.reserves is None or id(filing) not in valid_reserves:
             continue
         shares = shares_today(filing, factor_at(filing.available)) or newest_shares
         paid_up = filing.paid_up if filing.paid_up and filing.paid_up > 0 else newest_paid_up
         if paid_up and shares:
-            equity = paid_up + filing.reserves
+            equity = paid_up + valid_reserves[id(filing)]
             out["bvps"] = equity / shares if equity > 0 else None
             break
     return out
@@ -273,6 +298,7 @@ def factor_scores(f: dict, fund: dict, day: pd.Timestamp, universe: list[str]) -
     bp = fund["bvps"].loc[day].reindex(universe) / price
     roe = (fund["ttm_eps"].loc[day] / fund["bvps"].loc[day]).reindex(universe)
     roe = roe.where(fund["bvps"].loc[day].reindex(universe) > 0)
+    ep, bp, roe = (s.where(s.between(*PLAUSIBLE[k])) for k, s in (("ep", ep), ("bp", bp), ("roe", roe)))
     stability = fund["stability"].loc[day].reindex(universe)
     low_vol = -f["vol252"].loc[day, universe]
     momentum = f["momentum"].loc[day, universe]
@@ -651,7 +677,7 @@ def run_stage(*, sensitivity: bool = True) -> None:
     write_csv(OUTPUT / "annual_returns.csv", pd.DataFrame(annual))
     write_csv(OUTPUT / "tax_years.csv", pd.DataFrame(taxes))
     write_csv(OUTPUT / "signals_log.csv", pd.DataFrame(signals))
-    write_csv(OUTPUT / "coverage_by_month.csv", coverage)
+    write_csv(OUTPUT / "coverage_by_month.csv", full["coverage"])
     if sens_rows:
         write_csv(OUTPUT / "sensitivity.csv", pd.DataFrame(sens_rows))
     pd.concat(daily).to_csv(OUTPUT / "daily_equity.csv.gz", index=False, compression="gzip")
@@ -685,7 +711,8 @@ def registered_starts() -> dict[str, pd.Timestamp]:
     return {name: pd.Timestamp(day) for name, day in REGISTERED_STARTS.items()}
 
 
-REGISTERED_STARTS: dict[str, str] = {}   # filled in from the coverage audit before the pre-registration commit
+REGISTERED_STARTS: dict[str, str] = {"LV": "2006-03-31", "VAL": "2008-02-29", "QUAL": "2009-04-29",
+                                     "COMBO": "2009-04-29"}   # PREREGISTRATION.md section 4a (coverage gate)
 
 
 def main() -> None:
