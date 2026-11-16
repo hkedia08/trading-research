@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-11-16T10:16:23.498228+00:00",
+  "git_head": "fd3fadc5e71835ce42157bdbbcf5cef370d4587f",
+  "trials": 118,
+  "trial_sharpe_dispersion_daily": {
+    "A_full": 0.0144,
+    "A_common": 0.0144,
+    "B_second_look": 0.0144,
+    "F_full": 0.0144,
+    "F_common": 0.0144,
+    "C_momentum30_fund": 0.0144
+  },
+  "factor_starts": {
+    "LV": "2006-03-31",
+    "VAL": "2008-02-29",
+    "QUAL": "2009-04-29",
+    "COMBO": "2009-04-29"
+  },
+  "windows": {
+    "A_full": [
+      "2006-04-03",
+      "2022-11-30"
+    ],
+    "A_common": [
+      "2009-05-04",
+      "2022-11-30"
+    ],
+    "B_second_look": [
+      "2022-12-01",
+      "2026-11-05"
+    ],
+    "F_full": [
+      "2006-04-03",
+      "2026-11-05"
+    ],
+    "F_common": [
+      "2009-05-04",
+      "2026-11-05"
+    ],
+    "C_momentum30_fund": [
+      "2021-04-01",
+      "2026-11-05"
+    ]
+  },
+  "decision": {
+    "factors": {
+      "LV": {
+        "holdout_checks": {
+          "a_dsr_ge_0.90": false,
+          "b_pre_tax_sharpe_gt_NIFTYBEES_and_V0": true,
+          "c_after_tax_calmar_gt_NIFTYBEES_and_V0": true,
+          "d_after_tax_cagr_ge_NIFTYBEES": true
+        },
+        "second_look_checks": {
+          "e1_second_look_after_tax_cagr_ge_NIFTYBEES_minus_3pp": true,
+          "e2_second_look_max_dd_not_worse_than_V0_by_2pp": true
+        },
+        "verdict": "FAIL"
+      },
+      "VAL": {
+        "holdout_checks": {
+          "a_dsr_ge_0.90": false,
+          "b_pre_tax_sharpe_gt_NIFTYBEES_and_V0": false,
+          "c_after_tax_calmar_gt_NIFTYBEES_and_V0": false,
+          "d_after_tax_cagr_ge_NIFTYBEES": false
+        },
+        "second_look_checks": {
+          "e1_second_look_after_tax_cagr_ge_NIFTYBEES_minus_3pp": true,
+          "e2_second_look_max_dd_not_worse_than_V0_by_2pp": true
+        },
+        "verdict": "FAIL"
+      },
+      "QUAL": {
+        "holdout_checks": {
+          "a_dsr_ge_0.90": false,
+          "b_pre_tax_sharpe_gt_NIFTYBEES_and_V0": false,
+          "c_after_tax_calmar_gt_NIFTYBEES_and_V0": true,
+          "d_after_tax_cagr_ge_NIFTYBEES": true
+        },
+        "second_look_checks": {
+          "e1_second_look_after_tax_cagr_ge_NIFTYBEES_minus_3pp": true,
+          "e2_second_look_max_dd_not_worse_than_V0_by_2pp": true
+        },
+        "verdict": "FAIL"
+      },
+      "COMBO": {
+        "holdout_checks": {
+          "a_dsr_ge_0.90": false,
+          "b_pre_tax_sharpe_gt_NIFTYBEES_and_V0": true,
+          "c_after_tax_calmar_gt_NIFTYBEES_and_V0": true,
+          "d_after_tax_cagr_ge_NIFTYBEES": true
+        },
+        "second_look_checks": {
+          "e1_second_look_after_tax_cagr_ge_NIFTYBEES_minus_3pp": true,
+          "e2_second_look_max_dd_not_worse_than_V0_by_2pp": true
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "recommended_for_forward_paper_test": null
+  },
+  "lookahead": {
+    "passed": true,
+    "cutoffs": [
+      {
+        "cutoff": "2014-12-31",
+        "passed": true,
+        "accounts_compared": 22,
+        "monthly_decisions_compared": 428,
+        "max_relative_difference": 2.886579864025407e-15,
+        "problems": []
+      },
+      {
+        "cutoff": "2022-11-30",
+        "passed": true,
+        "accounts_compared": 22,
+        "monthly_decisions_compared": 903,
+        "max_relative_difference": 5.218048215738236e-15,
+        "problems": []
+      }
+    ]
+  },
+  "runtime_seconds": 1681.0
+}

@@ -1,0 +1,421 @@
+window_set,account,basis,year,return_percent
+F_full,LV,pre_tax,2006,3.9262254437667066
+F_full,LV,pre_tax,2007,40.77295618096055
+F_full,LV,pre_tax,2008,-42.319739253291644
+F_full,LV,pre_tax,2009,73.5839574960041
+F_full,LV,pre_tax,2010,19.7213042668573
+F_full,LV,pre_tax,2011,-12.970575018985508
+F_full,LV,pre_tax,2012,30.802297926023915
+F_full,LV,pre_tax,2013,7.649512844208983
+F_full,LV,pre_tax,2014,39.33574323372664
+F_full,LV,pre_tax,2015,8.438990944034753
+F_full,LV,pre_tax,2016,2.388986382237812
+F_full,LV,pre_tax,2017,30.28419854153668
+F_full,LV,pre_tax,2018,6.6549090517898035
+F_full,LV,pre_tax,2019,8.449190286660313
+F_full,LV,pre_tax,2020,23.178702021381746
+F_full,LV,pre_tax,2021,22.62682330256849
+F_full,LV,pre_tax,2022,6.026623103491513
+F_full,LV,pre_tax,2023,31.993879513872248
+F_full,LV,pre_tax,2024,12.462545891394994
+F_full,LV,pre_tax,2025,15.195186149175012
+F_full,LV,pre_tax,2026,-2.83254898488573
+F_full,V0 momentum,pre_tax,2006,-9.307263355902185
+F_full,V0 momentum,pre_tax,2007,78.22840390040456
+F_full,V0 momentum,pre_tax,2008,-69.06004335286646
+F_full,V0 momentum,pre_tax,2009,71.320051110905
+F_full,V0 momentum,pre_tax,2010,9.389073042391892
+F_full,V0 momentum,pre_tax,2011,-19.224665995151334
+F_full,V0 momentum,pre_tax,2012,37.95936738614911
+F_full,V0 momentum,pre_tax,2013,-7.014887338715081
+F_full,V0 momentum,pre_tax,2014,59.496766534174796
+F_full,V0 momentum,pre_tax,2015,11.500632028440405
+F_full,V0 momentum,pre_tax,2016,-5.477076096995093
+F_full,V0 momentum,pre_tax,2017,74.31193327513408
+F_full,V0 momentum,pre_tax,2018,-11.182973696503174
+F_full,V0 momentum,pre_tax,2019,3.9569100607536267
+F_full,V0 momentum,pre_tax,2020,23.35693381022399
+F_full,V0 momentum,pre_tax,2021,74.27560063071661
+F_full,V0 momentum,pre_tax,2022,-4.584584599343023
+F_full,V0 momentum,pre_tax,2023,54.36549357565499
+F_full,V0 momentum,pre_tax,2024,32.920990435359144
+F_full,V0 momentum,pre_tax,2025,-1.4820306158118246
+F_full,V0 momentum,pre_tax,2026,21.59516720014856
+F_full,NIFTYBEES buy-and-hold,pre_tax,2006,16.63772915886319
+F_full,NIFTYBEES buy-and-hold,pre_tax,2007,52.949728930507625
+F_full,NIFTYBEES buy-and-hold,pre_tax,2008,-52.13237308070311
+F_full,NIFTYBEES buy-and-hold,pre_tax,2009,75.60080780881857
+F_full,NIFTYBEES buy-and-hold,pre_tax,2010,18.609955722527836
+F_full,NIFTYBEES buy-and-hold,pre_tax,2011,-24.03846153846153
+F_full,NIFTYBEES buy-and-hold,pre_tax,2012,26.49079885118606
+F_full,NIFTYBEES buy-and-hold,pre_tax,2013,7.225389777486235
+F_full,NIFTYBEES buy-and-hold,pre_tax,2014,31.5655733847819
+F_full,NIFTYBEES buy-and-hold,pre_tax,2015,-4.263385671876685
+F_full,NIFTYBEES buy-and-hold,pre_tax,2016,3.9700626393195604
+F_full,NIFTYBEES buy-and-hold,pre_tax,2017,29.894956221777736
+F_full,NIFTYBEES buy-and-hold,pre_tax,2018,4.819821481262898
+F_full,NIFTYBEES buy-and-hold,pre_tax,2019,13.613371453705735
+F_full,NIFTYBEES buy-and-hold,pre_tax,2020,15.423925667828108
+F_full,NIFTYBEES buy-and-hold,pre_tax,2021,25.97437445495403
+F_full,NIFTYBEES buy-and-hold,pre_tax,2022,5.458224612599172
+F_full,NIFTYBEES buy-and-hold,pre_tax,2023,21.010906887497494
+F_full,NIFTYBEES buy-and-hold,pre_tax,2024,10.356770290006256
+F_full,NIFTYBEES buy-and-hold,pre_tax,2025,11.661057964986576
+F_full,NIFTYBEES buy-and-hold,pre_tax,2026,-5.40110392468931
+F_full,EW universe,pre_tax,2006,1.2966101612210457
+F_full,EW universe,pre_tax,2007,70.790487475668
+F_full,EW universe,pre_tax,2008,-64.33877344802197
+F_full,EW universe,pre_tax,2009,104.46589731833154
+F_full,EW universe,pre_tax,2010,8.147228579278899
+F_full,EW universe,pre_tax,2011,-34.72050960379577
+F_full,EW universe,pre_tax,2012,30.665269547487185
+F_full,EW universe,pre_tax,2013,-7.428305706285454
+F_full,EW universe,pre_tax,2014,41.563453813942445
+F_full,EW universe,pre_tax,2015,0.5584890000055465
+F_full,EW universe,pre_tax,2016,1.8106858481826027
+F_full,EW universe,pre_tax,2017,42.68771882636302
+F_full,EW universe,pre_tax,2018,-12.035892184958163
+F_full,EW universe,pre_tax,2019,-2.9766098664288365
+F_full,EW universe,pre_tax,2020,16.799834524017164
+F_full,EW universe,pre_tax,2021,37.05025456840565
+F_full,EW universe,pre_tax,2022,0.2955024209727375
+F_full,EW universe,pre_tax,2023,39.31422131366844
+F_full,EW universe,pre_tax,2024,19.525864261194204
+F_full,EW universe,pre_tax,2025,4.899936322716303
+F_full,EW universe,pre_tax,2026,3.687362316494669
+F_full,LV,after_tax,2006,3.9262254437667066
+F_full,LV,after_tax,2007,40.77295618096055
+F_full,LV,after_tax,2008,-43.01672740341602
+F_full,LV,after_tax,2009,73.57805464454074
+F_full,LV,after_tax,2010,19.718493635070345
+F_full,LV,after_tax,2011,-14.097032950094878
+F_full,LV,after_tax,2012,30.797055064516577
+F_full,LV,after_tax,2013,7.175469145503421
+F_full,LV,after_tax,2014,38.30330000442012
+F_full,LV,after_tax,2015,6.316451170972859
+F_full,LV,after_tax,2016,1.5678121223180463
+F_full,LV,after_tax,2017,29.10443861480765
+F_full,LV,after_tax,2018,5.547083356396909
+F_full,LV,after_tax,2019,7.726451972067316
+F_full,LV,after_tax,2020,21.723394986447133
+F_full,LV,after_tax,2021,20.635301379033997
+F_full,LV,after_tax,2022,3.468240281002566
+F_full,LV,after_tax,2023,31.213747875405296
+F_full,LV,after_tax,2024,10.688453287378753
+F_full,LV,after_tax,2025,12.601892719731467
+F_full,LV,after_tax,2026,-3.86481208918551
+F_full,V0 momentum,after_tax,2006,-9.307263355902185
+F_full,V0 momentum,after_tax,2007,78.22840390040456
+F_full,V0 momentum,after_tax,2008,-69.99966107489567
+F_full,V0 momentum,after_tax,2009,70.89646916431131
+F_full,V0 momentum,after_tax,2010,9.34290569756875
+F_full,V0 momentum,after_tax,2011,-19.17836728314327
+F_full,V0 momentum,after_tax,2012,37.80209201545024
+F_full,V0 momentum,after_tax,2013,-7.008842180061315
+F_full,V0 momentum,after_tax,2014,59.30787568571447
+F_full,V0 momentum,after_tax,2015,11.471232194282276
+F_full,V0 momentum,after_tax,2016,-5.837143124601751
+F_full,V0 momentum,after_tax,2017,72.42650977572957
+F_full,V0 momentum,after_tax,2018,-14.717345461161834
+F_full,V0 momentum,after_tax,2019,3.9187759323858984
+F_full,V0 momentum,after_tax,2020,23.07811528339847
+F_full,V0 momentum,after_tax,2021,71.06812949682242
+F_full,V0 momentum,after_tax,2022,-10.421894795489717
+F_full,V0 momentum,after_tax,2023,53.9944212158622
+F_full,V0 momentum,after_tax,2024,24.526037628562737
+F_full,V0 momentum,after_tax,2025,-3.8229888397557477
+F_full,V0 momentum,after_tax,2026,20.897707722248814
+F_full,NIFTYBEES buy-and-hold,after_tax,2006,16.63772915886319
+F_full,NIFTYBEES buy-and-hold,after_tax,2007,52.949728930507625
+F_full,NIFTYBEES buy-and-hold,after_tax,2008,-52.13237308070311
+F_full,NIFTYBEES buy-and-hold,after_tax,2009,75.60080780881857
+F_full,NIFTYBEES buy-and-hold,after_tax,2010,18.609955722527836
+F_full,NIFTYBEES buy-and-hold,after_tax,2011,-24.03846153846153
+F_full,NIFTYBEES buy-and-hold,after_tax,2012,26.49079885118606
+F_full,NIFTYBEES buy-and-hold,after_tax,2013,7.225389777486235
+F_full,NIFTYBEES buy-and-hold,after_tax,2014,31.5655733847819
+F_full,NIFTYBEES buy-and-hold,after_tax,2015,-4.263385671876685
+F_full,NIFTYBEES buy-and-hold,after_tax,2016,3.9700626393195604
+F_full,NIFTYBEES buy-and-hold,after_tax,2017,29.894956221777736
+F_full,NIFTYBEES buy-and-hold,after_tax,2018,4.819821481262898
+F_full,NIFTYBEES buy-and-hold,after_tax,2019,13.613371453705735
+F_full,NIFTYBEES buy-and-hold,after_tax,2020,15.423925667828108
+F_full,NIFTYBEES buy-and-hold,after_tax,2021,25.97437445495403
+F_full,NIFTYBEES buy-and-hold,after_tax,2022,5.458224612599172
+F_full,NIFTYBEES buy-and-hold,after_tax,2023,21.010906887497494
+F_full,NIFTYBEES buy-and-hold,after_tax,2024,10.356770290006256
+F_full,NIFTYBEES buy-and-hold,after_tax,2025,11.661057964986576
+F_full,NIFTYBEES buy-and-hold,after_tax,2026,-5.40110392468931
+F_full,EW universe,after_tax,2006,1.2966101612210457
+F_full,EW universe,after_tax,2007,70.790487475668
+F_full,EW universe,after_tax,2008,-64.91603179792644
+F_full,EW universe,after_tax,2009,104.23058547089434
+F_full,EW universe,after_tax,2010,8.112138954353899
+F_full,EW universe,after_tax,2011,-34.71631578402261
+F_full,EW universe,after_tax,2012,30.57991493119234
+F_full,EW universe,after_tax,2013,-7.457042600390828
+F_full,EW universe,after_tax,2014,41.474814734080546
+F_full,EW universe,after_tax,2015,0.5324966417657562
+F_full,EW universe,after_tax,2016,1.782554255514035
+F_full,EW universe,after_tax,2017,42.40551911116901
+F_full,EW universe,after_tax,2018,-13.38338062231098
+F_full,EW universe,after_tax,2019,-3.0119104712657996
+F_full,EW universe,after_tax,2020,16.714392307507243
+F_full,EW universe,after_tax,2021,36.69567444956099
+F_full,EW universe,after_tax,2022,-2.3019240027588705
+F_full,EW universe,after_tax,2023,38.149391247256005
+F_full,EW universe,after_tax,2024,16.44351102770272
+F_full,EW universe,after_tax,2025,2.797699961050948
+F_full,EW universe,after_tax,2026,2.7902040054984534
+F_common,LV,pre_tax,2009,46.47486339205271
+F_common,LV,pre_tax,2010,19.7212947253107
+F_common,LV,pre_tax,2011,-12.970581050942453
+F_common,LV,pre_tax,2012,30.80228935553999
+F_common,LV,pre_tax,2013,7.6495066838268455
+F_common,LV,pre_tax,2014,39.335737113438626
+F_common,LV,pre_tax,2015,8.438987099512453
+F_common,LV,pre_tax,2016,2.3889829622227854
+F_common,LV,pre_tax,2017,30.284194457459137
+F_common,LV,pre_tax,2018,6.654906316451137
+F_common,LV,pre_tax,2019,8.449187627771316
+F_common,LV,pre_tax,2020,23.178699111140144
+F_common,LV,pre_tax,2021,22.62682140403298
+F_common,LV,pre_tax,2022,6.0266214183246625
+F_common,LV,pre_tax,2023,31.993877743044365
+F_common,LV,pre_tax,2024,12.462544735802394
+F_common,LV,pre_tax,2025,15.195185115223197
+F_common,LV,pre_tax,2026,-2.8325497553879586
+F_common,VAL,pre_tax,2009,81.9609215657908
+F_common,VAL,pre_tax,2010,32.55296387026818
+F_common,VAL,pre_tax,2011,-45.133610067084206
+F_common,VAL,pre_tax,2012,45.54966089778307
+F_common,VAL,pre_tax,2013,-22.25930875060974
+F_common,VAL,pre_tax,2014,57.274657861500565
+F_common,VAL,pre_tax,2015,-18.273710200502215
+F_common,VAL,pre_tax,2016,19.086762853244423
+F_common,VAL,pre_tax,2017,38.97603732831496
+F_common,VAL,pre_tax,2018,-20.033009463656615
+F_common,VAL,pre_tax,2019,-8.462250317598574
+F_common,VAL,pre_tax,2020,21.56448141410936
+F_common,VAL,pre_tax,2021,36.9292755131547
+F_common,VAL,pre_tax,2022,10.388734782886466
+F_common,VAL,pre_tax,2023,70.50060350256109
+F_common,VAL,pre_tax,2024,20.45033623358925
+F_common,VAL,pre_tax,2025,31.763343069574468
+F_common,VAL,pre_tax,2026,2.455346808134551
+F_common,QUAL,pre_tax,2009,71.2833981835645
+F_common,QUAL,pre_tax,2010,15.529886643625957
+F_common,QUAL,pre_tax,2011,-23.728523630098408
+F_common,QUAL,pre_tax,2012,27.48416023418534
+F_common,QUAL,pre_tax,2013,8.154745754880599
+F_common,QUAL,pre_tax,2014,49.08478020257048
+F_common,QUAL,pre_tax,2015,14.556378508610113
+F_common,QUAL,pre_tax,2016,4.447139710192394
+F_common,QUAL,pre_tax,2017,27.582465572192948
+F_common,QUAL,pre_tax,2018,1.9057539945042556
+F_common,QUAL,pre_tax,2019,3.28885623722579
+F_common,QUAL,pre_tax,2020,22.864982238114262
+F_common,QUAL,pre_tax,2021,41.79664230437956
+F_common,QUAL,pre_tax,2022,-13.047741769547416
+F_common,QUAL,pre_tax,2023,42.38889110742106
+F_common,QUAL,pre_tax,2024,21.266480112239037
+F_common,QUAL,pre_tax,2025,9.233909785094706
+F_common,QUAL,pre_tax,2026,-1.242107403989734
+F_common,COMBO,pre_tax,2009,55.90631338002905
+F_common,COMBO,pre_tax,2010,38.19969682065627
+F_common,COMBO,pre_tax,2011,-27.65561986450661
+F_common,COMBO,pre_tax,2012,38.24090990966474
+F_common,COMBO,pre_tax,2013,-7.605394794278341
+F_common,COMBO,pre_tax,2014,69.97373901875783
+F_common,COMBO,pre_tax,2015,2.274357043643982
+F_common,COMBO,pre_tax,2016,14.538025851819715
+F_common,COMBO,pre_tax,2017,36.838976669392935
+F_common,COMBO,pre_tax,2018,-3.23463157701962
+F_common,COMBO,pre_tax,2019,2.051876479005754
+F_common,COMBO,pre_tax,2020,28.880395638964252
+F_common,COMBO,pre_tax,2021,42.31047597615054
+F_common,COMBO,pre_tax,2022,0.46619822584319515
+F_common,COMBO,pre_tax,2023,56.64605461489669
+F_common,COMBO,pre_tax,2024,26.787924155783106
+F_common,COMBO,pre_tax,2025,19.251485341486152
+F_common,COMBO,pre_tax,2026,-7.082690062193109
+F_common,V0 momentum,pre_tax,2009,66.74394641432502
+F_common,V0 momentum,pre_tax,2010,10.52938673321675
+F_common,V0 momentum,pre_tax,2011,-20.714923785766757
+F_common,V0 momentum,pre_tax,2012,42.36828531663621
+F_common,V0 momentum,pre_tax,2013,-7.357151376193305
+F_common,V0 momentum,pre_tax,2014,64.68277073595003
+F_common,V0 momentum,pre_tax,2015,12.206057338847497
+F_common,V0 momentum,pre_tax,2016,-5.621050574259312
+F_common,V0 momentum,pre_tax,2017,78.0308410613441
+F_common,V0 momentum,pre_tax,2018,-11.430582820362368
+F_common,V0 momentum,pre_tax,2019,4.157318884313632
+F_common,V0 momentum,pre_tax,2020,24.124743730079402
+F_common,V0 momentum,pre_tax,2021,76.1069679547185
+F_common,V0 momentum,pre_tax,2022,-4.617929564027145
+F_common,V0 momentum,pre_tax,2023,55.18338422641056
+F_common,V0 momentum,pre_tax,2024,33.242298133285296
+F_common,V0 momentum,pre_tax,2025,-1.4753959931235627
+F_common,V0 momentum,pre_tax,2026,21.759718384540385
+F_common,NIFTYBEES buy-and-hold,pre_tax,2009,43.204406700489905
+F_common,NIFTYBEES buy-and-hold,pre_tax,2010,18.609955722527815
+F_common,NIFTYBEES buy-and-hold,pre_tax,2011,-24.03846153846153
+F_common,NIFTYBEES buy-and-hold,pre_tax,2012,26.49079885118606
+F_common,NIFTYBEES buy-and-hold,pre_tax,2013,7.225389777486235
+F_common,NIFTYBEES buy-and-hold,pre_tax,2014,31.56557338478192
+F_common,NIFTYBEES buy-and-hold,pre_tax,2015,-4.263385671876696
+F_common,NIFTYBEES buy-and-hold,pre_tax,2016,3.9700626393195604
+F_common,NIFTYBEES buy-and-hold,pre_tax,2017,29.894956221777736
+F_common,NIFTYBEES buy-and-hold,pre_tax,2018,4.819821481262898
+F_common,NIFTYBEES buy-and-hold,pre_tax,2019,13.613371453705735
+F_common,NIFTYBEES buy-and-hold,pre_tax,2020,15.423925667828087
+F_common,NIFTYBEES buy-and-hold,pre_tax,2021,25.974374454954052
+F_common,NIFTYBEES buy-and-hold,pre_tax,2022,5.458224612599172
+F_common,NIFTYBEES buy-and-hold,pre_tax,2023,21.010906887497494
+F_common,NIFTYBEES buy-and-hold,pre_tax,2024,10.356770290006256
+F_common,NIFTYBEES buy-and-hold,pre_tax,2025,11.661057964986576
+F_common,NIFTYBEES buy-and-hold,pre_tax,2026,-5.40110392468931
+F_common,EW universe,pre_tax,2009,80.32412206756159
+F_common,EW universe,pre_tax,2010,9.050972438275974
+F_common,EW universe,pre_tax,2011,-35.75810041409764
+F_common,EW universe,pre_tax,2012,33.54727059708586
+F_common,EW universe,pre_tax,2013,-7.130240957234857
+F_common,EW universe,pre_tax,2014,44.54747577800302
+F_common,EW universe,pre_tax,2015,1.025830131215888
+F_common,EW universe,pre_tax,2016,2.3371672082008077
+F_common,EW universe,pre_tax,2017,44.75522388602149
+F_common,EW universe,pre_tax,2018,-12.040125845290707
+F_common,EW universe,pre_tax,2019,-2.6834704125631714
+F_common,EW universe,pre_tax,2020,17.772609298583262
+F_common,EW universe,pre_tax,2021,38.34092152146851
+F_common,EW universe,pre_tax,2022,0.5409402949069442
+F_common,EW universe,pre_tax,2023,40.369880280360995
+F_common,EW universe,pre_tax,2024,19.965885980355225
+F_common,EW universe,pre_tax,2025,5.101314582765348
+F_common,EW universe,pre_tax,2026,3.848979755268922
+F_common,LV,after_tax,2009,46.47486339205271
+F_common,LV,after_tax,2010,16.851698813658047
+F_common,LV,after_tax,2011,-14.322132668852472
+F_common,LV,after_tax,2012,30.793937860442956
+F_common,LV,after_tax,2013,7.218399103605799
+F_common,LV,after_tax,2014,38.33479565647586
+F_common,LV,after_tax,2015,6.322496191864424
+F_common,LV,after_tax,2016,1.5750531655665867
+F_common,LV,after_tax,2017,29.111769905620143
+F_common,LV,after_tax,2018,5.552532962085133
+F_common,LV,after_tax,2019,7.731394470467889
+F_common,LV,after_tax,2020,21.730081805476843
+F_common,LV,after_tax,2021,20.63939323017849
+F_common,LV,after_tax,2022,3.471445477519697
+F_common,LV,after_tax,2023,31.217596759044632
+F_common,LV,after_tax,2024,10.690688108034173
+F_common,LV,after_tax,2025,12.604188075935575
+F_common,LV,after_tax,2026,-3.8628933894689577
+F_common,VAL,after_tax,2009,81.9609215657908
+F_common,VAL,after_tax,2010,23.85877281688449
+F_common,VAL,after_tax,2011,-46.626213135913176
+F_common,VAL,after_tax,2012,45.52397939024573
+F_common,VAL,after_tax,2013,-22.27584576929268
+F_common,VAL,after_tax,2014,57.25238625592741
+F_common,VAL,after_tax,2015,-18.28479641590236
+F_common,VAL,after_tax,2016,19.069021313931177
+F_common,VAL,after_tax,2017,37.540631835738104
+F_common,VAL,after_tax,2018,-22.370209488692716
+F_common,VAL,after_tax,2019,-8.470284717645182
+F_common,VAL,after_tax,2020,21.51440585572917
+F_common,VAL,after_tax,2021,36.87716023505969
+F_common,VAL,after_tax,2022,8.233289028613843
+F_common,VAL,after_tax,2023,67.75745296582878
+F_common,VAL,after_tax,2024,14.695852847648162
+F_common,VAL,after_tax,2025,27.47842533453135
+F_common,VAL,after_tax,2026,0.5939954556404503
+F_common,QUAL,after_tax,2009,71.2833981835645
+F_common,QUAL,after_tax,2010,10.556888468067104
+F_common,QUAL,after_tax,2011,-24.88593866452058
+F_common,QUAL,after_tax,2012,27.47083156640846
+F_common,QUAL,after_tax,2013,8.1451246995776
+F_common,QUAL,after_tax,2014,48.76233280947719
+F_common,QUAL,after_tax,2015,11.909152547475909
+F_common,QUAL,after_tax,2016,2.6704146665536665
+F_common,QUAL,after_tax,2017,25.704105763404385
+F_common,QUAL,after_tax,2018,-0.37618665397403106
+F_common,QUAL,after_tax,2019,2.761433695065074
+F_common,QUAL,after_tax,2020,22.165362395364795
+F_common,QUAL,after_tax,2021,41.68005192224666
+F_common,QUAL,after_tax,2022,-16.531443379717814
+F_common,QUAL,after_tax,2023,42.00196079323894
+F_common,QUAL,after_tax,2024,17.078172848032324
+F_common,QUAL,after_tax,2025,5.748696909771622
+F_common,QUAL,after_tax,2026,-1.769553850719363
+F_common,COMBO,after_tax,2009,55.90631338002905
+F_common,COMBO,after_tax,2010,33.369820182103524
+F_common,COMBO,after_tax,2011,-29.827427399089846
+F_common,COMBO,after_tax,2012,38.22573397510156
+F_common,COMBO,after_tax,2013,-8.021025453264008
+F_common,COMBO,after_tax,2014,69.95949892085787
+F_common,COMBO,after_tax,2015,-2.903782149947687
+F_common,COMBO,after_tax,2016,13.113106418406261
+F_common,COMBO,after_tax,2017,34.84454628390403
+F_common,COMBO,after_tax,2018,-6.185733330294729
+F_common,COMBO,after_tax,2019,1.5654979808322977
+F_common,COMBO,after_tax,2020,28.320602104344438
+F_common,COMBO,after_tax,2021,41.0101357966911
+F_common,COMBO,after_tax,2022,-3.5033841991875314
+F_common,COMBO,after_tax,2023,54.7630069188388
+F_common,COMBO,after_tax,2024,20.676408223397935
+F_common,COMBO,after_tax,2025,14.247526828908219
+F_common,COMBO,after_tax,2026,-7.72921401894865
+F_common,V0 momentum,after_tax,2009,66.74394641432502
+F_common,V0 momentum,after_tax,2010,4.983466982440055
+F_common,V0 momentum,after_tax,2011,-21.762045310846656
+F_common,V0 momentum,after_tax,2012,42.32475056389606
+F_common,V0 momentum,after_tax,2013,-7.706294002214332
+F_common,V0 momentum,after_tax,2014,64.6189698856606
+F_common,V0 momentum,after_tax,2015,7.251853718509582
+F_common,V0 momentum,after_tax,2016,-6.738389357641261
+F_common,V0 momentum,after_tax,2017,75.5745970858517
+F_common,V0 momentum,after_tax,2018,-15.35840548618701
+F_common,V0 momentum,after_tax,2019,3.969658388328412
+F_common,V0 momentum,after_tax,2020,23.52498238248002
+F_common,V0 momentum,after_tax,2021,72.40595250669062
+F_common,V0 momentum,after_tax,2022,-10.692133824629103
+F_common,V0 momentum,after_tax,2023,54.87392347643451
+F_common,V0 momentum,after_tax,2024,24.65121842484297
+F_common,V0 momentum,after_tax,2025,-3.9468477730734586
+F_common,V0 momentum,after_tax,2026,20.961788888800136
+F_common,NIFTYBEES buy-and-hold,after_tax,2009,43.204406700489905
+F_common,NIFTYBEES buy-and-hold,after_tax,2010,18.609955722527815
+F_common,NIFTYBEES buy-and-hold,after_tax,2011,-24.03846153846153
+F_common,NIFTYBEES buy-and-hold,after_tax,2012,26.49079885118606
+F_common,NIFTYBEES buy-and-hold,after_tax,2013,7.225389777486235
+F_common,NIFTYBEES buy-and-hold,after_tax,2014,31.56557338478192
+F_common,NIFTYBEES buy-and-hold,after_tax,2015,-4.263385671876696
+F_common,NIFTYBEES buy-and-hold,after_tax,2016,3.9700626393195604
+F_common,NIFTYBEES buy-and-hold,after_tax,2017,29.894956221777736
+F_common,NIFTYBEES buy-and-hold,after_tax,2018,4.819821481262898
+F_common,NIFTYBEES buy-and-hold,after_tax,2019,13.613371453705735
+F_common,NIFTYBEES buy-and-hold,after_tax,2020,15.423925667828087
+F_common,NIFTYBEES buy-and-hold,after_tax,2021,25.974374454954052
+F_common,NIFTYBEES buy-and-hold,after_tax,2022,5.458224612599172
+F_common,NIFTYBEES buy-and-hold,after_tax,2023,21.010906887497494
+F_common,NIFTYBEES buy-and-hold,after_tax,2024,10.356770290006256
+F_common,NIFTYBEES buy-and-hold,after_tax,2025,11.661057964986576
+F_common,NIFTYBEES buy-and-hold,after_tax,2026,-5.40110392468931
+F_common,EW universe,after_tax,2009,80.32412206756159
+F_common,EW universe,after_tax,2010,1.9351736268483188
+F_common,EW universe,after_tax,2011,-36.05964732178043
+F_common,EW universe,after_tax,2012,33.391660730787635
+F_common,EW universe,after_tax,2013,-7.2228634057728724
+F_common,EW universe,after_tax,2014,44.4091919973842
+F_common,EW universe,after_tax,2015,0.9089798923660242
+F_common,EW universe,after_tax,2016,2.0070831282116064
+F_common,EW universe,after_tax,2017,44.17871546117305
+F_common,EW universe,after_tax,2018,-13.723519497017534
+F_common,EW universe,after_tax,2019,-2.7520969702046427
+F_common,EW universe,after_tax,2020,17.65335793246898
+F_common,EW universe,after_tax,2021,37.853364222691745
+F_common,EW universe,after_tax,2022,-2.3453785477428934
+F_common,EW universe,after_tax,2023,38.85633757944038
+F_common,EW universe,after_tax,2024,16.666595735711766
+F_common,EW universe,after_tax,2025,2.8144836793296157
+F_common,EW universe,after_tax,2026,2.7949560724227496
