@@ -1,9 +1,10 @@
 #!/usr/bin/env python
-"""Byte-for-byte check of the research files split out of the production repository.
+"""Byte-for-byte manifest/compare tool for the research tree (used to verify the 15 Nov 2026 split).
 
-Hashes (SHA-256) every research file - ``honest-test/`` (including ignored caches, calendars and the
-uncommitted forward ledgers), ``all-index-month/``, the root research one-offs and the nested
-``backtesting.py`` clone - under one or two roots and compares them.
+Hashes (SHA-256) every file under ``honest-test/`` (including ignored caches, calendars and the uncommitted
+forward ledgers) under one or two roots and compares them. ``--ledgers-only`` restricts it to the forward-ledger
+folders. The root one-offs, ``all-index-month/`` and the ``backtesting.py`` clone that the original split also
+covered were removed in the 21 Nov 2026 cleanup (recoverable from Git history at 49e33f0).
 
     python scripts/verify_split.py --root C:\\path\\to\\checkout --out manifest.json
     python scripts/verify_split.py --production C:\\...\\paper-trading-demo --research C:\\...\\trading-research
@@ -21,20 +22,10 @@ import json
 import sys
 from pathlib import Path
 
-DIRS = ("honest-test", "all-index-month", "backtesting.py")
-ROOT_FILES = (
-    "buy_and_hold_trades.csv", "check_nifty_2026_11_05.py", "check_nifty_month_2026_11_05.py",
-    "check_nifty_week_2026_11_02.py", "collect_index_month_data.py", "compare_all_index_month.py", "demo.py",
-    "fictional_prices.csv", "nifty_2026-11-05_result.json", "nifty_ohlc_2026-09-01_to_2026-11-05.csv",
-    "nifty_one_month_2026-10-06_to_2026-11-05.csv", "nifty_one_month_2026-10-06_to_2026-11-05.json",
-    "nifty_week_2026-11-02_to_2026-11-05.csv", "nifty_week_2026-11-02_to_2026-11-05.json",
-    "nifty_yahoo_2025-11-01_to_2026-11-05.json", "nse_indices_2026-10-06.csv", "nse_indices_2026-10-19.csv",
-    "nse_indices_2026-10-21.csv", "nse_indices_2026-10-30.csv", "nse_indices_2026-11-02.csv",
-    "nse_indices_2026-11-03.csv", "nse_indices_2026-11-04.csv", "nse_indices_2026-11-05.csv", "results.json",
-    "sensex_yahoo_2026-09-01_to_2026-11-05.json", "strategy_trades.csv",
-)
+DIRS = ("honest-test",)
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
-LEDGERS = ("honest-test/india-forward", "honest-test/india-forward-v4", "honest-test/us-forward")
+LEDGERS = ("honest-test/india-forward", "honest-test/india-forward-v4", "honest-test/india-forward-lv",
+           "honest-test/us-forward")
 
 
 def sha256(path: Path) -> str:
@@ -58,10 +49,6 @@ def manifest(root: Path, prefixes: tuple[str, ...] = DIRS) -> dict[str, str]:
             rel = path.relative_to(root)
             if path.is_file() and not SKIP_DIRS.intersection(rel.parts):
                 files[rel.as_posix()] = sha256(path)
-    if prefixes == DIRS:
-        for name in ROOT_FILES:
-            if (root / name).is_file():
-                files[name] = sha256(root / name)
     return dict(sorted(files.items()))
 
 
@@ -80,7 +67,7 @@ def main() -> int:
     ap.add_argument("--production", type=Path, help="reference tree (the production checkout)")
     ap.add_argument("--against", type=Path, help="reference manifest JSON instead of --production")
     ap.add_argument("--research", type=Path, help="the research copy to verify")
-    ap.add_argument("--ledgers-only", action="store_true", help="only the three forward-ledger folders")
+    ap.add_argument("--ledgers-only", action="store_true", help="only the forward-ledger folders")
     args = ap.parse_args()
     prefixes = LEDGERS if args.ledgers_only else DIRS
     if args.root:

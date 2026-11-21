@@ -15,9 +15,38 @@ PROJECT = ROOT.parent
 OUTPUT = ROOT / "all-index-ml"
 sys.path.insert(0, str(PROJECT))
 
-from compare_all_index_month import UNIVERSE
 from collect_all_index_history import verify_report
 from ml_test import fit_logistic, make_dataset, predict, score
+
+# The 25 indexes of the original one-month study (formerly imported from the removed root
+# compare_all_index_month.py; identical list).
+UNIVERSE = [
+    ("NIFTY 50", "Nifty 50"),
+    ("NIFTY Next 50", "Nifty Next 50"),
+    ("NIFTY 100", "Nifty 100"),
+    ("NIFTY 200", "Nifty 200"),
+    ("NIFTY Midcap 150", "Nifty Midcap 150"),
+    ("NIFTY Smallcap 250", "Nifty Smallcap 250"),
+    ("NIFTY 500", "Nifty 500"),
+    ("NIFTY Microcap 250", "Nifty Microcap 250"),
+    ("NIFTY Total Market", "Nifty Total Market"),
+    ("SENSEX", "SENSEX"),
+    ("NIFTY Bank", "Nifty Bank"),
+    ("NIFTY PSU Bank", "Nifty PSU Bank"),
+    ("NIFTY Private Bank", "Nifty Private Bank"),
+    ("NIFTY Financial Services", "Nifty Financial Services"),
+    ("NIFTY IT", "Nifty IT"),
+    ("NIFTY Auto", "Nifty Auto"),
+    ("NIFTY Pharma", "Nifty Pharma"),
+    ("NIFTY Healthcare", "Nifty Healthcare Index"),
+    ("NIFTY FMCG", "Nifty FMCG"),
+    ("NIFTY Metal", "Nifty Metal"),
+    ("NIFTY Realty", "Nifty Realty"),
+    ("NIFTY Energy", "Nifty Energy"),
+    ("NIFTY Oil and Gas", "Nifty Oil & Gas"),
+    ("NIFTY Media", "Nifty Media"),
+    ("NIFTY Consumer Durables", "Nifty Consumer Durables"),
+]
 
 
 TEST_START = pd.Timestamp("2023-01-01")

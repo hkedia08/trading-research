@@ -42,6 +42,3 @@ credentials/
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
-
-# Independent third-party clone (AGPL-3.0); retains its own Git history
-/backtesting.py/

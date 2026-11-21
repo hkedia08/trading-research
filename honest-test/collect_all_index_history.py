@@ -17,7 +17,9 @@ PROJECT = ROOT.parent
 OUTPUT = ROOT / "all-index-ml"
 SOURCE = OUTPUT / "source"
 SENSEX = SOURCE / "sensex_bse_2019_2026.csv"
-OLD_MANIFEST = PROJECT / "all-index-month" / "source_manifest.json"
+# Reports already verified by an earlier collection are reused (this study's own manifest; the original
+# all-index-month/ manifest was removed in the 21 Nov 2026 cleanup and its inputs moved into SOURCE).
+OLD_MANIFEST = OUTPUT / "source_manifest.json"
 ENDPOINT = "https://archives.nseindia.com/content/indices/ind_close_all_{date}.csv"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 INTERVAL_SECONDS = 0.15
@@ -108,7 +110,7 @@ def main():
     if len(sessions) < 1500 or len(sessions) != len(set(sessions)) or sessions[-1] != "2026-11-05":
         raise ValueError("The official Sensex calendar is missing data, duplicated, or incomplete")
 
-    previous = json.loads(OLD_MANIFEST.read_text(encoding="utf-8"))
+    previous = json.loads(OLD_MANIFEST.read_text(encoding="utf-8")) if OLD_MANIFEST.exists() else {"sources": []}
     cached = {}
     for entry in previous["sources"]:
         if entry["provider"] != "NSE":

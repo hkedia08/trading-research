@@ -1,9 +1,17 @@
 # Trading research (paper-only)
 
-Research, backtests and the three **frozen forward paper tests**, split out of the production
+Research, backtests and the **frozen forward paper tests**, split out of the production
 repository `C:\Users\harshkedia\Downloads\paper-trading-demo` on 15 November 2026 with full Git
 history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Local Git
 repository, no remote; nothing is uploaded. **No broker connection and no real orders, ever.**
+
+**Cleanup, 21 November 2026:** removed the Day-1 root scratch files (fictional `demo.py`, the
+`check_nifty_*` one-month Nifty examples and their CSV/JSON outputs), the early `all-index-month/` study,
+the ignored third-party `backtesting.py/` clone, and the three superseded V1 forward versions (India
+`20261107T152756-16d19d8bf6e3`, U.S. `20261107T160425-e3822d333a08` and `20261108T173610-b1b054388c6f`;
+none ever recorded a fill; `superseded.json` keeps their record). Everything tracked is recoverable from
+Git history at `49e33f0`. The 45 official NSE index reports that the `honest-test/all-index-ml` and
+trend-model studies use were moved into `honest-test/all-index-ml/source/` (bytes and SHA-256 unchanged).
 
 The production system never imports this repository. This repository imports the production package
 `trading_system` (installed editable from the production checkout into `.venv`).
@@ -18,8 +26,6 @@ The production system never imports this repository. This repository imports the
 | `honest-test/india-forward-v4/` | India V4 forward ledgers (runner `india_forward_v4_paper.py`) |
 | `honest-test/india-forward-lv/` | India low-volatility (LV) factor forward ledgers (runner `india_forward_lv_paper.py`; approved 16 Nov 2026) |
 | `honest-test/forward_amendment_pins.json` | approved amendment pins (destination fingerprints) |
-| `all-index-month/`, `*.py`/`*.csv`/`*.json` at the root | the early one-off index studies and the fictional `demo.py` |
-| `backtesting.py/` | independent clone of Backtesting.py (AGPL-3.0, ignored by Git) |
 | `tests/parity/` | production-port parity tests: `trading_system.strategies` vs the frozen research runners |
 | `tests/data/` | offline research data tests (survivorship Tiingo fill) |
 | `scripts/` | `ci.py`, `check_forward_integrity.py`, `verify_split.py` |
@@ -62,7 +68,7 @@ and refuses to touch a ledger if the code changed without a pinned, approved ame
 ```
 
 The production dashboard (`python -m trading_system ui`) shows these forward tests read-only from
-this folder, and the production daily backup includes the three forward-ledger folders.
+this folder, and the production daily backup includes the forward-ledger folders.
 
 ---
 
@@ -70,8 +76,8 @@ this folder, and the production daily backup includes the three forward-ledger f
 
 The single local working folder for the Indian and U.S. research is
 `C:\Users\harshkedia\Downloads\trading-research`. It has a local Git
-repository with no remote. `.gitignore` excludes local Python environments, caches, secret
-configuration, and the independent nested `backtesting.py` clone.
+repository with no remote. `.gitignore` excludes local Python environments, caches and secret
+configuration.
 Saved market data and experiment results remain eligible for version control.
 
 The Indian examples are described below, with longer-term experiments, the
@@ -122,106 +128,11 @@ Reports and versioned idempotent ledgers are in `honest-test\us-forward`.
 Missing-data limitations and the frozen SHA-256 are documented in the
 research README; no broker or real orders are involved.
 
-## Fictional trading experiment
-
-This folder contains a clone of [Backtesting.py](https://github.com/kernc/backtesting.py)
-at commit `ca2e2611621e472542ba90f7243a1fa06a7d7108` (AGPL-3.0) and a separate
-`demo.py` script. The script generates fictional prices for one fictional stock;
-it does not connect to a broker, place orders, or use real market data.
-
-The moving-average strategy buys when the five-day average crosses above the
-20-day average and sells when it crosses below. Signals use closing prices, with
-trades filled at the following simulated opening price. The final position is
-sold at the final simulated opening price. A buy-and-hold comparison uses the
-same starting observation period, whole-share sizing, and fees.
-
-Each buy and sell costs an assumed 0.05% of its value. This does not model taxes,
-slippage, the bid-ask spread, dividends, or actual Indian exchange holidays.
-The results illustrate mechanics only; they are not a forecast or investment advice.
-
-Run from this folder in PowerShell:
-
-```powershell
-.\.venv\Scripts\python.exe -B demo.py
-```
-
-The local environment reuses this computer's installed NumPy and pandas and
-contains Bokeh. Running the script overwrites the generated CSV and JSON files:
-the fictional prices, each strategy's trade ledger, and the result summary.
-
-## Real Nifty 50 example
-
-`check_nifty_2026_11_05.py` applies the same crossover rule to Nifty 50 index
-history, using the saved Yahoo Finance history and NSE daily index reports.
-The NSE reports verify the signal, entry, and 4–5 November values. The test
-starts on 1 September 2026 and keeps the position open at the end rather than
-artificially closing it on 5 November. Run it from this folder:
-
-```powershell
-.\.venv\Scripts\python.exe -B check_nifty_2026_11_05.py
-```
-
-Its output is a historical illustration, not a directional forecast. Nifty 50
-is an index, not a directly purchasable security; actual index-tracking products
-can have different prices, tracking differences, fees, taxes, and slippage.
-
-To see the same rule across the fully completed sessions of 2–5 November:
-
-```powershell
-.\.venv\Scripts\python.exe -B .\check_nifty_week_2026_11_02.py
-```
-
-The weekly CSV and JSON show the close-to-close index changes, whether a new
-signal occurred, and the continuously marked-to-market simulated position.
-They exclude 6 November because the session had not opened at the time of this
-check.
-
-To compare the strategy with buy-and-hold over one month:
-
-```powershell
-.\.venv\Scripts\python.exe -B .\check_nifty_month_2026_11_05.py
-```
-
-The one-month test measures the 6 October opening through the 5 November close,
-while earlier history is used only to warm up the moving averages. Both
-simulations start with the same cash, enter at the next opening price, and
-include the same per-side fee assumption.
-
-## All 25 previously explored indexes
-
-```powershell
-.\.venv\Scripts\python.exe -B .\collect_index_month_data.py
-.\.venv\Scripts\python.exe -B .\compare_all_index_month.py
-```
-
-The `all-index-month` folder contains the full comparison, trade ledger, daily
-equity, explicit coverage, source URLs and checksums, and methodology summary.
-The universe is the 25 indexes in the earlier index workbook, not every Indian
-or worldwide index. All 25 have complete data for the required 45 sessions:
-24 NSE indexes from official daily reports and Sensex from BSE's official CSV.
-The BSE snapshot was saved with PowerShell because its server rejected the
-Python HTTP client; cached sources let the comparison rerun without downloads.
-
-The signal rule remains unchanged. Each test begins in cash, with indicators
-warmed up using September data. Orders generated from the 5 October close
-onward fill at the next trading session's open. Open end-of-window positions
-are valued at the 5 November close less an estimated exit fee; this valuation
-is not recorded as a genuine sell signal.
-
-The primary comparison uses full-capital fractional notional exposure, so the
-arbitrary index point level does not change the amount of unused cash.
-Separate whole-unit columns preserve the assumptions of the earlier examples.
-Both methods pay 0.05% on each side; cash earns no interest. These are separate
-theoretical index accounts, not actual ETF trades or a combined portfolio.
-Taxes, slippage, bid-ask spreads, fund fees, and tracking differences are not
-included. The indexes overlap heavily, and a single month does not establish
-statistical significance or a reliable trading advantage.
-
 ## Longer-term model comparison
 
 The separate `honest-test\compare_trend_model.py` evaluates a fixed 200-session
 trend filter against the original 5/20 crossover and buy-and-hold across the
-same 25 indexes using cached official 2019–2026 history. It uses next-open
+25 indexes of the removed Day-1 one-month study using cached official 2019–2026 history. It uses next-open
 fills, cash-funded fractional positions, and an assumed 0.05% fee on each side.
 The evaluation period has already been inspected and is not a fresh holdout.
 As of 6 November 2026, the latest official close available is 5 November;

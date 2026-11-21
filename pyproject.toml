@@ -10,8 +10,7 @@ filterwarnings = ["error::DeprecationWarning:trading_system.*"]
 line-length = 120
 target-version = "py312"
 # Frozen/one-off research code is not reformatted or linted (frozen code hashes are byte-exact).
-extend-exclude = ["honest-test", "all-index-month", "backtesting.py", "*.ipynb", "check_nifty_*.py",
-                  "collect_index_month_data.py", "compare_all_index_month.py", "demo.py"]
+extend-exclude = ["honest-test", "*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PTH", "DTZ",
