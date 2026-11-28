@@ -1,7 +1,7 @@
 # Trading research (paper-only)
 
 Research, backtests and the **frozen forward paper tests**, split out of the production
-repository `C:\Users\harshkedia\Downloads\paper-trading-demo` on 15 November 2026 with full Git
+repository `../paper-trading-demo` on 15 November 2026 with full Git
 history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Local Git
 repository, no remote; nothing is uploaded. **No broker connection and no real orders, ever.**
 
@@ -37,8 +37,8 @@ amendment code, the whole V4 ledger) are intentionally **uncommitted working-tre
 ## Setup
 
 ```powershell
-cd C:\Users\harshkedia\Downloads\trading-research
-C:\Users\harshkedia\AppData\Local\Programs\Python\Python312-arm64\python.exe -m venv .venv
+cd <path-to>\trading-research
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts\ci.py --install   # pins from the production requirements.lock; editable trading_system
 ```
 
@@ -47,7 +47,7 @@ C:\Users\harshkedia\AppData\Local\Programs\Python\Python312-arm64\python.exe -m 
 Run from this folder (`-B`: never write bytecode next to the frozen code):
 
 ```powershell
-cd C:\Users\harshkedia\Downloads\trading-research
+cd <path-to>\trading-research
 .\.venv\Scripts\python.exe -B .\honest-test\india_forward_v2_guard.py   # India V2
 .\.venv\Scripts\python.exe -B .\honest-test\us_forward_paper.py         # U.S. V2
 .\.venv\Scripts\python.exe -B .\honest-test\india_forward_v4_paper.py   # India V4
@@ -75,7 +75,7 @@ this folder, and the production daily backup includes the forward-ledger folders
 # Research notes
 
 The single local working folder for the Indian and U.S. research is
-`C:\Users\harshkedia\Downloads\trading-research`. It has a local Git
+`trading-research/`. It has a local Git
 repository with no remote. `.gitignore` excludes local Python environments, caches and secret
 configuration.
 Saved market data and experiment results remain eligible for version control.
