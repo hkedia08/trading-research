@@ -277,7 +277,8 @@ def us_days(directory):
             json.loads(db.execute("SELECT json FROM state WHERE id=1").fetchone()[0])
 
 
-def test_us_catch_up_spans_month_end_without_backdated_fills(tmp_path, monkeypatch):
+def test_us_catch_up_spans_month_end_without_backdated_fills(tmp_path, monkeypatch, frozen_wall_clock):
+    frozen_wall_clock(forward)
     directory, cutoffs = us_catch_up(tmp_path, monkeypatch)
     outcome = forward.run(now("2026-12-02T12:00:00+05:30"))
     assert outcome["sessions_recorded"] == ["2026-11-27", "2026-11-30", "2026-12-01"]

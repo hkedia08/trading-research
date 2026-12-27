@@ -402,7 +402,9 @@ def test_pinned_amendment_is_recorded_once_and_nothing_else_is_accepted(tmp_path
     with pytest.raises(ValueError, match="Frozen code/config changed"):
         v4.run(ist("2026-11-12T08:00:00"))
 
-def test_catch_up_over_month_end_records_every_session_and_saves_the_order_now(tmp_path, monkeypatch):
+def test_catch_up_over_month_end_records_every_session_and_saves_the_order_now(tmp_path, monkeypatch,
+                                                                               frozen_wall_clock):
+    frozen_wall_clock(v4, v4.base)
     monkeypatch.setattr(v4, "OUTPUT", tmp_path)
     monkeypatch.setattr(v4, "official_calendar", lambda now: (HOLIDAYS, {}))
     monkeypatch.setattr(v4.base, "seed_listing_snapshot", lambda day: str(day))

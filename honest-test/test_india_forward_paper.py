@@ -295,7 +295,8 @@ def ledger_state(directory):
         return json.loads(db.execute("SELECT json FROM state WHERE id=1").fetchone()[0])
 
 
-def test_catch_up_spans_month_end_and_never_backdates_the_new_order(tmp_path, monkeypatch):
+def test_catch_up_spans_month_end_and_never_backdates_the_new_order(tmp_path, monkeypatch, frozen_wall_clock):
+    frozen_wall_clock(forward)
     directory, calls, _ = catch_up_ledger(tmp_path, monkeypatch)
     outcome = forward.run(timestamp("2026-12-02T10:00:00"))
     assert outcome["status"] == "updated"
@@ -419,8 +420,9 @@ def test_missing_niftybees_session_waits_instead_of_failing(tmp_path, monkeypatc
     assert outcome["status"] == "waiting_for_data" and refetched == ["NIFTYBEES.NS"]
     assert ledger_days(directory) == []
 
-def test_orders_are_stamped_at_commit_and_never_fill_at_an_open_that_began_before_saving():
+def test_orders_are_stamped_at_commit_and_never_fill_at_an_open_that_began_before_saving(frozen_wall_clock):
     import sqlite3
+    frozen_wall_clock(forward)
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE days (date TEXT PRIMARY KEY, json TEXT NOT NULL)")
     db.execute("CREATE TABLE state (id INTEGER PRIMARY KEY, json TEXT NOT NULL)")

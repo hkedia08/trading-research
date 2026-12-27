@@ -226,7 +226,9 @@ def test_daily_command_freezes_once_and_waits_without_writing_when_data_incomple
         lv.freeze(ist("2026-11-12T06:00:00"))
 
 
-def test_catch_up_over_month_end_records_every_session_and_saves_the_order_now(tmp_path, monkeypatch):
+def test_catch_up_over_month_end_records_every_session_and_saves_the_order_now(tmp_path, monkeypatch,
+                                                                               frozen_wall_clock):
+    frozen_wall_clock(lv, lv.base)
     monkeypatch.setattr(lv, "OUTPUT", tmp_path)
     monkeypatch.setattr(lv, "official_calendar", lambda now: (HOLIDAYS, {}))
     monkeypatch.setattr(lv.base, "seed_listing_snapshot", lambda day: str(day))
