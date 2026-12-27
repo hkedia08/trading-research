@@ -79,10 +79,29 @@ def test_absent_v4_is_unavailable_but_source_hashes_are_checked(integrity, pins,
     assert not integrity.check_snapshot("India V4", "india_forward_v4_paper", "india-forward-v4", pins)
 
 
-def test_partial_ledger_is_never_treated_as_absent(integrity, pins, tmp_path, capsys):
-    (tmp_path / "india-forward-lv" / "versions").mkdir(parents=True)
-    assert not integrity.check_snapshot("India LV", "india_forward_lv_paper", "india-forward-lv", pins)
-    assert "incomplete or unreadable" in capsys.readouterr().out
+@pytest.mark.parametrize(("ledger", "label", "module"), [
+    ("india-forward-lv", "India LV", "india_forward_lv_paper"),
+    ("india-forward-v4", "India V4", "india_forward_v4_paper")])
+@pytest.mark.parametrize("partial", ["versions/", "ledger.sqlite", "state.json", "freeze.lock", "errors", "calendars"])
+def test_partial_ledger_is_never_treated_as_absent(integrity, pins, tmp_path, capsys, ledger, label, module, partial):
+    path = tmp_path / ledger / partial
+    if partial.endswith("/"):
+        path.mkdir(parents=True)
+    else:  # a plain file, including one merely named like an ignored directory
+        path.parent.mkdir(parents=True)
+        path.write_text("x")
+    assert not integrity.check_snapshot(label, module, ledger, pins)
+    out = capsys.readouterr().out
+    assert "incomplete or unreadable" in out
+    assert "UNAVAILABLE" not in out
+
+
+def test_only_ignored_snapshot_directories_count_as_absent(integrity, pins, tmp_path, capsys):
+    for name in ("calendars/2026-11-07.json", "errors/2026-11-07T151320.json"):
+        (tmp_path / "india-forward-lv" / name).parent.mkdir(parents=True)
+        (tmp_path / "india-forward-lv" / name).write_text("{}")
+    assert integrity.check_snapshot("India LV", "india_forward_lv_paper", "india-forward-lv", pins)
+    assert "UNAVAILABLE" in capsys.readouterr().out
 
 
 def test_live_gate_still_requires_the_ledger(integrity, pins):

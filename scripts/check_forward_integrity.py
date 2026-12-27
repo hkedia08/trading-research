@@ -20,7 +20,8 @@ ledger snapshots (from before the approved amendments) and none of the V4 or LV 
   ``pending_amendment`` check);
 * an absent V4 or LV ledger is reported as UNAVAILABLE (live-only, not verified). V4's current source hashes must
   equal its latest approved pin's ``code_sha256``; only LV, never amended, has no pin;
-* a partially present or unreadable ledger always fails; it is never treated as absent.
+* a partially present or unreadable ledger always fails; it is never treated as absent. A ledger folder counts as
+  absent only if it is missing or holds nothing but the ignored ``calendars/`` and ``errors/`` directories.
 """
 
 from __future__ import annotations
@@ -52,6 +53,15 @@ LIVE_ONLY_UNPINNED = {"india-forward-lv"}
 def is_absent(folder: Path) -> bool:
     """No ledger at all: neither ``active.json`` nor ``versions/`` (ignored calendar/error snapshots may exist)."""
     return not (folder / "active.json").exists() and not (folder / "versions").exists()
+
+
+def snapshot_absent(folder: Path) -> bool:
+    """--public-snapshot: True only if ``folder`` is missing or holds nothing but ignored calendars/errors dirs."""
+    try:
+        entries = folder.iterdir()
+        return not any(not (entry.is_dir() and entry.name in {"calendars", "errors"}) for entry in entries)
+    except FileNotFoundError:
+        return True
 
 
 def check(label: str, module_name: str, ledger: str, pins: dict) -> bool:
@@ -92,7 +102,7 @@ def check_snapshot(label: str, module_name: str, ledger: str, pins: dict) -> boo
     fingerprint = getattr(module, "fingerprint", base.fingerprint)
     accepted_record = getattr(module, "accepted_record", base.accepted_record)
     folder = HONEST / ledger
-    if is_absent(folder):
+    if snapshot_absent(folder):
         if ledger in SNAPSHOT_REQUIRED:
             print(f"BAD {label:9} tracked snapshot missing: {folder} (it is part of the public repository)")
             return False
