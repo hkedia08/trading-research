@@ -5,14 +5,14 @@
 DSR > 0.9. No other variant beat SPY either. **Recommendation: keep SPY buy-and-hold.** Do not
 paper-trade a replacement from this study.
 
-* Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed (`fcd258b`) before any run.
+* Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed ([`7a49b7d`](https://github.com/hkedia08/trading-research/commit/7a49b7db02f3083202addc722f4452bf42ded936); original ID `fcd258b`) before any run.
 * Code: [`../us_strategy_research.py`](../us_strategy_research.py). Tests:
   [`../test_us_strategy_research.py`](../test_us_strategy_research.py).
 * Charts (static HTML/SVG): [`charts.html`](charts.html).
 * Data:
   * `results.csv`: every variant and window.
   * `summary.json`: success evaluation, ML diagnostics, provenance.
-  * `dev_results.csv`, `finalists.json`, `dev_equity.csv.gz`: dev stage, committed in `9239e6f`
+  * `dev_results.csv`, `finalists.json`, `dev_equity.csv.gz`: dev stage, committed in [`ce158fc`](https://github.com/hkedia08/trading-research/commit/ce158fcd444c47364ba59f684386caf9b43512b7) (original ID `9239e6f`)
     before the holdout ran.
   * `daily_equity.csv.gz`, `ml_monthly_ic.csv`, `ml_ic_summary.csv`, `pit_coverage.csv`.
 

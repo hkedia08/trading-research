@@ -8,7 +8,7 @@ second look:
 None matched SPY with materially lower drawdown, and none reached DSR > 0.9 (101 trials).
 **Recommendation: keep SPY buy-and-hold; do not paper-trade any of these.**
 
-* Plan: [`PREREGISTRATION-ADDENDUM.md`](PREREGISTRATION-ADDENDUM.md), committed `250eb98` before any run.
+* Plan: [`PREREGISTRATION-ADDENDUM.md`](PREREGISTRATION-ADDENDUM.md), committed [`bb2a9eb`](https://github.com/hkedia08/trading-research/commit/bb2a9eb3eb38a7691d3837a90c0aa098b863192d) (original ID `250eb98`) before any run.
 * Code: [`../us_sec_research.py`](../us_sec_research.py) (runner) and [`../us_sec_data.py`](../us_sec_data.py)
   (Tiingo, SEC companyfacts, 8-K Item 2.02 events, ticker→CIK candidates).
   Tests: [`../test_us_sec_research.py`](../test_us_sec_research.py).
@@ -22,12 +22,12 @@ None matched SPY with materially lower drawdown, and none reached DSR > 0.9 (101
 
 ## Protocol (each stage once)
 
-1. **prepare** (`ce8e925`) froze every identity decision and input file by SHA-256 (no returns used):
+1. **prepare** ([`c22a250`](https://github.com/hkedia08/trading-research/commit/c22a25015ead40784fa9b7101a8bf31bcea776e4); original ID `ce8e925`) froze every identity decision and input file by SHA-256 (no returns used):
    * Tiingo: 124 of 136 requested series accepted;
    * 773 of 822 symbols mapped to a CIK;
    * 762 CIKs' earnings-event files;
    * all Yahoo/ETF/^IRX caches and the vendored membership files.
-2. **dev** (`1144f58`): prices, Tiingo series and 8-K events truncated at 2022-12-30. Finalists are the
+2. **dev** ([`83fe444`](https://github.com/hkedia08/trading-research/commit/83fe44409a35b01e5e6f9420e02258b7effd40bc); original ID `1144f58`): prices, Tiingo series and 8-K events truncated at 2022-12-30. Finalists are the
    top 3 of F1, F2, F3, P1,
    C3, C4 by validation (2017–2022) excess Sharpe:
    * **F3** momentum + GP/A: 0.645;

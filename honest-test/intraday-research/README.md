@@ -1,7 +1,7 @@
 # Intraday research round (India NSE + U.S.), 13 November 2026 — 8 new trials, DSR count now 114
 
 **Research and paper only.** No production code, broker order, keyring, `var\` state, forward ledger or
-scheduled job was touched. Spec: [`PREREGISTRATION.md`](PREREGISTRATION.md) (committed at `0fc771e` before any
+scheduled job was touched. Spec: [`PREREGISTRATION.md`](PREREGISTRATION.md) (committed at [`a559134`](https://github.com/hkedia08/trading-research/commit/a5591348fe95f381d160b259ed01fce65e36f396), original ID `0fc771e`, before any
 backtest was run). Code: `honest-test/intraday_data.py` (download + bar audit), `honest-test/intraday_research.py`
 (rules, costs, accounts, metrics, stages), tests in `honest-test/test_intraday_research.py`.
 
@@ -130,12 +130,12 @@ buy-and-hold — and (d) dev consistency**, independently of DSR.
 
 ## 6. Run history (full disclosure)
 
-1. Data download + bar audit; pre-registration committed (`0fc771e`).
-2. Dev stage (truncated data). Two bugs fixed before the holdout (`778eead`): SPY daily SIP history starts
+1. Data download + bar audit; pre-registration committed ([`a559134`](https://github.com/hkedia08/trading-research/commit/a5591348fe95f381d160b259ed01fce65e36f396); original ID `0fc771e`).
+2. Dev stage (truncated data). Two bugs fixed before the holdout ([`c7a67d3`](https://github.com/hkedia08/trading-research/commit/c7a67d3b8f10929312a72011319cd4aba4daf63e); original ID `778eead`): SPY daily SIP history starts
    2016-01-04, so the benchmark now buys at the first window session's open; Yahoo's latest NSE daily row had a
    NaN adjclose.
 3. First holdout attempt aborted before any result was written or printed: Yahoo's NIFTYBEES daily row for
-   2025-10-24 was NaN (fail closed). Fix (`bc89567`): a NaN benchmark daily row is filled from the complete
+   2025-10-24 was NaN (fail closed). Fix ([`a4f96b0`](https://github.com/hkedia08/trading-research/commit/a4f96b039156407387b74fe3663fcd1d64b538d9); original ID `bc89567`): a NaN benchmark daily row is filled from the complete
    intraday session (2025-10-24 and 2026-11-12). No rule, parameter or window changed.
 4. Holdout run once. Look-ahead check: dev-window daily returns from the full-data run equal those from the
    truncated run for all eight trials (max abs difference 0).

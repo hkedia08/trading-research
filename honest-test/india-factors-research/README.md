@@ -1,6 +1,6 @@
 # India multi-factor research round (pre-registered, 16 November 2026)
 
-Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed at **3909fdd** before any factor performance was
+Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed at **[`21c7f13`](https://github.com/hkedia08/trading-research/commit/21c7f132e291d0975afab364ee9290ab4496d721)** (original ID 3909fdd) before any factor performance was
 computed. Runner `honest-test/india_factors.py`; fundamentals data `honest-test/india_factors_data.py`; tests
 `honest-test/test_india_factors.py`. Research only: production, risk limits, `var\` state, forward
 runners/ledgers and amendment pins are unchanged; no scheduled job and no orders. Not investment advice.
@@ -147,7 +147,7 @@ Sharpe 0.27. LV is unchanged (prices only).
 * **Before the pre-registration commit:** the download, a coverage audit and an inspection of input-value
   distributions (no returns). The data-error rules in §4a, the 80% coverage gate and the starts were fixed
   from those checks.
-* **Run 1** crashed before producing any result: `rank()` failed on a named index (fix fd3fadc, test added).
+* **Run 1** crashed before producing any result: `rank()` failed on a named index (fix [`546f529`](https://github.com/hkedia08/trading-research/commit/546f529e229c271c2f534a77e0504f701a1581e7), original ID fd3fadc; test added).
   **Run 2** is the result. `run_log.json` has both runs with Git HEAD and code hash.
 * **Look-ahead check:** rerunning with prices and filings truncated at 2014-12-31 and at 2022-11-30
   reproduces all 22 holdout accounts (max relative difference 5e-15) and 428 / 903 monthly holdings. It

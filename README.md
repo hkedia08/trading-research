@@ -1,33 +1,105 @@
-# Trading research (paper-only)
+# Trading research (paper only)
 
-Research, backtests and the **frozen forward paper tests**, split out of the production
-repository on 15 November 2026 with full Git
-history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Published at
-<https://github.com/hkedia08/trading-research>. Only historical snapshots of the India and U.S. V2 forward
-ledgers are checked in; the current forward ledgers, the V4 and LV ledgers and the data caches stay local (see below).
-**No broker connection and no real orders, ever.**
+Paper-only research into one question: **can a simple, rules-based strategy beat just holding a
+broad index fund (NIFTYBEES in India, SPY in the U.S.) after realistic trading costs and taxes?**
 
-**Cleanup, 21 November 2026:** removed the Day-1 root scratch files (fictional `demo.py`, the
-`check_nifty_*` one-month Nifty examples and their CSV/JSON outputs), the early `all-index-month/` study,
-the ignored third-party `backtesting.py/` clone, and the three superseded V1 forward versions (India
-`20261107T152756-16d19d8bf6e3`, U.S. `20261107T160425-e3822d333a08` and `20261108T173610-b1b054388c6f`;
-none ever recorded a fill; `superseded.json` keeps their record). Everything tracked is recoverable from
-Git history at `26298e8` (the commit before the cleanup). The 45 official NSE index reports that the `honest-test/all-index-ml` and
-trend-model studies use were moved into `honest-test/all-index-ml/source/` (bytes and SHA-256 unchanged).
+Since 9 November 2026, each research round has fixed its rules, data, holdout window and pass/fail test in a
+pre-registration committed before any performance was computed. The earlier studies were exploratory. Every
+inspected variant is counted in a deflated Sharpe ratio (DSR), and failures are reported as fully as successes.
+**No broker connection and no real orders, ever.** Nothing here is investment advice.
 
-The production system never imports this repository. This repository imports the production package
-`trading_system` from [hkedia08/trading-desk](https://github.com/hkedia08/trading-desk) (installed
-editable from a local checkout into `.venv`).
+## What the research found
+
+**No pre-registered round has found a strategy that passes its own test.** By the last round (16 November 2026)
+the DSR counted 118 trials, including the earlier exploratory ones.
+
+**Pre-registered rounds**
+
+| Study | Question | Result |
+|---|---|---|
+| [U.S. price-only strategies](honest-test/us-strategy-research/README.md) (9 Nov 2026) | Can a price-only strategy beat holding SPY? | **No.** None of the 3 pre-registered finalists beat SPY on the 2023–2026 holdout, and none reached DSR > 0.9. |
+| [U.S. SEC fundamentals](honest-test/us-sec-research/README.md) (10 Nov 2026) | Do SEC-filing profitability, quality and earnings-drift signals help? | **Still no.** None beat SPY or matched it with materially lower drawdown (101 trials). |
+| [India momentum v2](honest-test/india-momentum-v2-research/README.md) (11–12 Nov 2026) | Do crash filters or volatility targeting improve stock momentum after tax? | **No variant passes.** On the 2006–2022 holdout the baseline earned 9.6%/yr after tax versus 10.5% for NIFTYBEES, with a −73% drawdown. Crash filters cut drawdowns but cost return. |
+| [Intraday, India and U.S.](honest-test/intraday-research/README.md) (13 Nov 2026) | Do simple intraday rules survive costs? | **No.** 0 of 8 pass. Costs exceed the gross edge of every rule but one, and that one trailed holding SPY. |
+| [India factors](honest-test/india-factors-research/README.md) (16 Nov 2026) | Do low volatility, value, quality or a combination work? | **None passes** (every DSR < 0.90). Low volatility is the most robust: 12.3%/yr after tax versus 10.5% for NIFTYBEES over 2006–2022, with a −47% versus −60% drawdown, but DSR 0.68. |
+
+**Earlier exploratory studies** (some specified in the research log before evaluation; most use windows that had
+already been inspected)
+
+| Study | Question | Result |
+|---|---|---|
+| [Survivorship bias](honest-test/README.md#survivorship-bias-measurement-8-november-2026-four-new-trials) (8 Nov 2026) | How much does testing on today's listings flatter momentum? | **A lot in the U.S.:** 79% with point-in-time S&P 500 members versus 160% with today's members (Dec 2022 – Nov 2026). Negligible in India. |
+| [Earlier momentum and trend studies](honest-test/README.md) (up to 8 Nov 2026) | Index timing, trend filters, momentum portfolios | **Exploratory; no proven edge.** For example, 80% SPY / 20% momentum beat SPY by only 0.77 percentage points, with worse Sharpe and drawdown. |
+
+**Limitations.**
+- The data are free (Yahoo, NSE archives, SEC filings), and prices are dividend-adjusted proxies. Paper accounts
+  use fractional units, so their fills are not executable broker trades.
+- Only the stated holdout windows are fresh: several earlier windows had already been inspected.
+- The early studies use current-listing universes, which have the survivorship bias measured above.
+- Free Indian intraday history is short (about 3 years of hourly bars), so a "fail" there means "no large edge".
+- The later Indian studies model capital-gains tax at current rates. The U.S. studies model no taxes.
+- A forward paper test can observe a strategy for months, but it cannot prove an edge.
+- **AI assistance:** the research was carried out with an AI assistant. The India momentum v2, intraday and India
+  factors pre-registrations name it and the separate AI model that reviewed the results. Approvals of
+  forward-test amendments are recorded in
+  [`honest-test/forward_amendment_pins.json`](honest-test/forward_amendment_pins.json).
+
+## Forward paper tests: four runners, two public snapshots
+
+Four frozen runners observe pre-registered designs forward in time. Each runner refuses to touch its ledger if its
+config or code changed without a pinned, approved amendment.
+
+| Forward test | Runner (`honest-test/`) | Paper accounts | In this repository |
+|---|---|---|---|
+| India V2 | `india_forward_paper.py`, run through `india_forward_v2_guard.py` | buffered top-30 stock momentum, ETF dual momentum, NIFTYBEES buy-and-hold; INR 10 lakh each | historical snapshot `v2-20261108T172659-0f688cf31e0a` (frozen 8 Nov 2026) |
+| U.S. V2 | `us_forward_paper.py` | ETF dual momentum, 80% SPY / 20% stock momentum, SPY buy-and-hold; USD 100,000 each | historical snapshot `20261108T181106-6633ad399979` (frozen 8 Nov 2026) |
+| India V4 | `india_forward_v4_paper.py` | V4 (Nifty SMA200 regime filter + 20% volatility target), V0 momentum control, NIFTYBEES | not published |
+| India LV | `india_forward_lv_paper.py` | low-volatility top 30, V0 momentum control, NIFTYBEES | not published |
+
+The two V2 snapshots are **freeze-time records**: frozen config and code, manifest and initial targets. They
+contain no daily marks or fills, so they say nothing about forward performance. Both V2 runners were amended after
+these snapshots (approved 14 November 2026). The current V2 ledgers and the V4 and LV ledgers are **private live
+ledgers** on the author's machine. They are not published, and no forward results are reported here. Designs and
+rules: [India V2](honest-test/README.md#frozen-indian-forward-paper-test),
+[U.S. V2](honest-test/README.md#frozen-us-forward-paper-test),
+[India V4](honest-test/README.md#frozen-india-v4-forward-paper-test-12-november-2026-no-new-backtest-trials),
+[India LV](honest-test/README.md#lv-forward-paper-test-approved-16-november-2026).
+
+## Relation to Trading Desk
+
+[hkedia08/trading-desk](https://github.com/hkedia08/trading-desk) is the main application (package
+`trading_system`). This research was split out of it on 15 November 2026, with its Git history. Trading Desk never
+imports this repository. This repository imports `trading_system`, and `tests/parity/` checks that Trading Desk's
+strategy ports match the frozen research runners. On the author's machine, Trading Desk's dashboard shows the
+forward tests read-only from a local checkout of this repository.
+
+## Quickstart (fresh public clone, offline checks)
+
+```powershell
+git clone https://github.com/hkedia08/trading-desk.git
+git clone https://github.com/hkedia08/trading-research.git
+cd trading-research
+$env:TS_PRODUCTION_REPO = "..\trading-desk"
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe scripts\ci.py --install --public-snapshot   # install + offline checks
+```
+
+This installs `trading_system` with Trading Desk's pinned requirements, then runs offline checks: ruff, the
+parity/data tests, the research tests, and the forward-test integrity gate in **public-snapshot mode**. That mode
+verifies the two tracked V2 snapshots and checks V4's source hashes against its approved pin. It prints the V4
+and LV ledgers as `UNAVAILABLE` (**not verified**). The summary line ends with
+`(public snapshot: live-only ledgers not verified)`. Tested on Windows with Python 3.12; other platforms are
+untested. Details are under [Setup](#setup).
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `honest-test/` | research modules, studies and results; the frozen forward runners and their ledgers (same relative layout as before the split, so frozen code hashes and relative paths are unchanged) |
-| `honest-test/india-forward/` | India V2 forward ledgers (runner `india_forward_paper.py`, run through `india_forward_v2_guard.py`) |
-| `honest-test/us-forward/` | U.S. V2 forward ledgers (runner `us_forward_paper.py`) |
-| `honest-test/india-forward-v4/` | India V4 forward ledgers (runner `india_forward_v4_paper.py`) |
-| `honest-test/india-forward-lv/` | India low-volatility (LV) factor forward ledgers (runner `india_forward_lv_paper.py`; approved 16 Nov 2026) |
+| `honest-test/india-forward/` | India V2 forward ledger: tracked historical snapshot only (runner `india_forward_paper.py`, run through `india_forward_v2_guard.py`) |
+| `honest-test/us-forward/` | U.S. V2 forward ledger: tracked historical snapshot only (runner `us_forward_paper.py`) |
+| `honest-test/india-forward-v4/` | India V4 forward ledger: private, not in the repository (runner `india_forward_v4_paper.py`) |
+| `honest-test/india-forward-lv/` | India low-volatility (LV) factor forward ledger: private, not in the repository (runner `india_forward_lv_paper.py`; approved 16 Nov 2026) |
 | `honest-test/forward_amendment_pins.json` | approved amendment pins (destination fingerprints) |
 | `tests/parity/` | production-port parity tests: `trading_system.strategies` vs the frozen research runners |
 | `tests/data/` | offline research data tests (survivorship Tiingo fill) |
@@ -44,16 +116,8 @@ are ignored.
 
 `scripts\ci.py --install` installs `trading_system` editable with the pins from the production
 `requirements.lock`. It expects the production checkout at `..\paper-trading-demo`; set
-`TS_PRODUCTION_REPO` to use another path, such as a fresh clone of `trading-desk`:
-
-```powershell
-git clone https://github.com/hkedia08/trading-desk.git
-git clone https://github.com/hkedia08/trading-research.git
-cd trading-research
-$env:TS_PRODUCTION_REPO = "..\trading-desk"
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe scripts\ci.py --install --public-snapshot   # install + offline checks
-```
+`TS_PRODUCTION_REPO` to use another path, such as a fresh clone of `trading-desk` (see
+[Quickstart](#quickstart-fresh-public-clone-offline-checks)).
 
 In a fresh clone, use `--public-snapshot` (also accepted without `--install`). Everything runs offline:
 ruff, the parity/data tests, the honest-test tests and the integrity gate in its **public-snapshot mode**.
@@ -61,12 +125,14 @@ That mode checks the two tracked V2 snapshots (archived code against their manif
 and current code equal to the next approved pinned amendment) and V4's source hashes against its approved
 pin. It prints the V4 and LV ledgers as `UNAVAILABLE` (live-only, **not verified**), and it fails on any
 missing, partial or corrupt tracked ledger. It is not the live gate: without the flag, `ci.py` and
-`check_forward_integrity.py` require the live ledgers and fail in a fresh clone. The forward runners need
-the live ledgers and network data, so don't run them from a fresh clone.
+`check_forward_integrity.py` require the live ledgers and fail in a fresh clone.
 
-## Forward runners (idempotent; run every 6 hours on the author's machine)
+## Forward runners (author's machine only)
 
-Run from this folder (`-B`: never write bytecode next to the frozen code):
+These need the private live ledgers and network data, so they do not work from a fresh clone. On the author's
+machine a scheduled task runs them: daily at 19:00 IST at first (7 November 2026), then every 6 hours (from the
+8 November V2 runners). Each run records at most one row per completed exchange session, so the frequency does
+not change results. Run from this folder (`-B`: never write bytecode next to the frozen code):
 
 ```powershell
 cd <path-to>\trading-research
@@ -90,12 +156,31 @@ and refuses to touch a ledger if the code changed without a pinned, approved ame
 .\.venv\Scripts\python.exe -B scripts\verify_split.py --root . --ledgers-only   # ledger byte manifest (used for the 15 Nov 2026 split)
 ```
 
-The production dashboard (`python -m trading_system ui`) shows these forward tests read-only from
-this folder, and the production daily backup includes the forward-ledger folders.
+On the author's machine, Trading Desk's read-only dashboard (`python -m trading_system ui`) shows these forward
+tests from this folder (`[paths] research_dir`), and its daily backup includes the forward-ledger folders.
+
+## Repository history
+
+Split out of the production repository (now [hkedia08/trading-desk](https://github.com/hkedia08/trading-desk))
+on 15 November 2026 with full Git history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root
+one-offs). Some study READMEs cite commit IDs from the original, unpublished history; each README links them to
+their public equivalents.
+
+**Cleanup, 21 November 2026:** removed the Day-1 root scratch files (fictional `demo.py`, the
+`check_nifty_*` one-month Nifty examples and their CSV/JSON outputs), the early `all-index-month/` study,
+the ignored third-party `backtesting.py/` clone, and the three superseded V1 forward versions (India
+`20261107T152756-16d19d8bf6e3`, U.S. `20261107T160425-e3822d333a08` and `20261108T173610-b1b054388c6f`;
+none ever recorded a fill; `superseded.json` keeps their record). Everything tracked is recoverable from
+Git history at [`26298e8`](https://github.com/hkedia08/trading-research/commit/26298e848d29792f3cbcf6240df70cea2f7a9894)
+(the commit before the cleanup). The 45 official NSE index reports that the `honest-test/all-index-ml` and
+trend-model studies use were moved into `honest-test/all-index-ml/source/` (bytes and SHA-256 unchanged).
 
 ---
 
-# Research notes
+# Research notes (recorded 6–8 November 2026)
+
+*These notes are kept as written on those dates. Schedules, "pending" fills and versions in them describe the
+state at the time; see the top of this README for the current summary.*
 
 The single local working folder for the Indian and U.S. research is
 `trading-research/`, published at <https://github.com/hkedia08/trading-research>. `.gitignore`

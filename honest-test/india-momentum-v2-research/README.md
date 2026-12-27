@@ -1,6 +1,6 @@
 # India momentum v2 research round (pre-registered, 11–12 November 2026)
 
-Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed (b6aded5) before any performance was computed.
+Plan: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed ([`2c5530e`](https://github.com/hkedia08/trading-research/commit/2c5530e2a12979e5ef0d360dfde8e889f47b3806); original ID b6aded5) before any performance was computed.
 Runner: `honest-test/india_momentum_v2.py`; data: `honest-test/india_v2_data.py`; tests:
 `honest-test/test_india_momentum_v2.py`. Research only — production strategy, parameters, risk limits,
 `var\` state and forward ledgers are unchanged. Nothing here is investment advice.
@@ -111,7 +111,7 @@ Window returns, calendar-year returns, per-year tax, monthly decisions and daily
 ## Honest accounting of what was run
 
 * **Trials:** 101 prior + V0–V4 = **106** (DSR). Sensitivities and pre-/after-tax are not extra designs.
-* **Run 1** (code b6aded5, outputs in `superseded-run1/`): special sessions where almost nothing traded
+* **Run 1** (code [`2c5530e`](https://github.com/hkedia08/trading-research/commit/2c5530e2a12979e5ef0d360dfde8e889f47b3806), original ID b6aded5; outputs in `superseded-run1/`): special sessions where almost nothing traded
   (2010-05-16 DR-site session with 7 trades, 2012-11-11 empty Muhurat file) broke the frozen
   253-complete-closes filter and left **every** variant in cash for 24 months. **Protocol amendment
   (run 2):** drop sessions where fewer than 75% of the trailing-20-session median number of securities
@@ -132,7 +132,7 @@ Window returns, calendar-year returns, per-year tax, monthly decisions and daily
   map as follows (author timestamps preserved): pre-registration b6aded5 -> **69e3c8b** (2026-11-11
   22:52:43 IST; the first run started at 22:53:09 IST per `run_log.json`); run-1 outputs 41d6da0 ->
   0cebfc3; session-drop fix 614adb6 -> 64dfd33; run-2 outputs ded5c6d -> bfe8ce0; review fixes 471dc29 ->
-  35053d5.
+  35053d5. The public commits for these steps are, in the same order, [`2c5530e`](https://github.com/hkedia08/trading-research/commit/2c5530e2a12979e5ef0d360dfde8e889f47b3806), [`544d52f`](https://github.com/hkedia08/trading-research/commit/544d52f87a5c883da86c6e57d5bee227b3f14eaa), [`2b86bd2`](https://github.com/hkedia08/trading-research/commit/2b86bd2dde086215205434774d3026a65aea44cc), [`75221f2`](https://github.com/hkedia08/trading-research/commit/75221f2a00e3bbaf97a116a783dc68f9b6739a9b), [`4dc8efc`](https://github.com/hkedia08/trading-research/commit/4dc8efcfe0879cccf830a2125cc361aef097242c).
 
 ## Independent review (GPT-6.1 Sol)
 

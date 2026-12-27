@@ -1,5 +1,9 @@
 # Honest Nifty direction test
 
+*This file is a dated research log, in chronological order. Statements in a section (pending fills, schedules,
+trial counts) describe the state on that section's date. The [repository README](../README.md) has the current
+summary of findings, which forward ledgers are published, and the fresh-clone quickstart.*
+
 `honest_test.py` compares 31 simple rules on historical data, selecting rules
 using 2011–2022 only and reporting their results on 2023–2026 data.
 
@@ -520,8 +524,8 @@ still dated 6 November, the first hypothetical fill is Monday 9 November at
 the next valid open; the runner persists the actual verified date and never
 backdates a fill.
 
-Daily execution, normally at **19:00 IST**, through the operational guard
-also used by the session automation:
+Daily execution, normally at **19:00 IST** (from 8 November the automation runs every 6 hours instead;
+runs are idempotent), through the operational guard also used by the session automation:
 
 ```powershell
 .\.venv\Scripts\python.exe -B .\honest-test\india_forward_v2_guard.py
