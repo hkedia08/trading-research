@@ -121,10 +121,13 @@ are ignored.
 
 In a fresh clone, use `--public-snapshot` (also accepted without `--install`). Everything runs offline:
 ruff, the parity/data tests, the honest-test tests and the integrity gate in its **public-snapshot mode**.
-That mode checks the two tracked V2 snapshots (archived code against their manifests, SQLite integrity,
-and current code equal to the next approved pinned amendment) and V4's source hashes against its approved
-pin. It prints the V4 and LV ledgers as `UNAVAILABLE` (live-only, **not verified**), and it fails on any
-missing, partial or corrupt tracked ledger. It is not the live gate: without the flag, `ci.py` and
+That mode checks the two tracked V2 snapshots: archived code against their manifests, SQLite integrity, and
+that the ledger's single state row has an `accounts` object whose names equal the manifest's `accounts` list
+and only the freeze field its runner writes (India `freeze_date`, U.S. `freeze_at_ist`), equal to the manifest's
+value. These are consistency checks, not proof of authenticity. It also requires current code to equal the next
+approved pinned amendment, and checks V4's source hashes against its approved pin. It prints the V4 and LV
+ledgers as `UNAVAILABLE` (live-only, **not verified**), and it fails on any missing, partial or corrupt tracked
+ledger. It is not the live gate: without the flag, `ci.py` and
 `check_forward_integrity.py` require the live ledgers and fail in a fresh clone.
 
 ## Forward runners (author's machine only)

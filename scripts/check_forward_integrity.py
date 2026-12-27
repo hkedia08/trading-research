@@ -14,10 +14,14 @@ The default is the live gate for the author's working folder: every forward ledg
 ``--public-snapshot`` is for a fresh clone of the public repository, which tracks only historical India and U.S. V2
 ledger snapshots (from before the approved amendments) and none of the V4 or LV ledgers. In that mode:
 
-* both tracked V2 snapshots are required. Each must be internally consistent (archived code matches its manifest,
-  ``ledger.sqlite`` is non-empty, has tables and passes ``integrity_check``), and the current code must equal either
-  the snapshot's accepted record or exactly the next approved, pinned amendment (the runner's own pure
-  ``pending_amendment`` check);
+* both tracked V2 snapshots are required. Each must be internally consistent: the manifest's ``version`` names its
+  folder; archived code matches the manifest; ``ledger.sqlite`` is non-empty, passes ``integrity_check`` and holds
+  the runner's ``state``/``days`` tables with exactly one state row in the V2 runner's shape (``accounts`` is an
+  object of per-account objects whose names equal the config's ``accounts`` list; the only freeze field is the one
+  the runner writes, India ``freeze_date`` and U.S. ``freeze_at_ist``, equal to the config value). These are
+  consistency checks, not authenticity: a ledger from another snapshot fails, a consistently rewritten one does
+  not. The current code must equal either the snapshot's accepted record or exactly the next approved, pinned
+  amendment (the runner's own pure ``pending_amendment`` check);
 * an absent V4 or LV ledger is reported as UNAVAILABLE (live-only, not verified). V4's current source hashes must
   equal its latest approved pin's ``code_sha256``; only LV, never amended, has no pin;
 * a partially present or unreadable ledger always fails; it is never treated as absent. A ledger folder counts as
@@ -46,6 +50,8 @@ FREEZE_PENDING_OK = {"india-forward-lv"}
 # --public-snapshot: the V2 snapshots are tracked in Git and required; V4/LV ledgers are live-only. An absent V4
 # ledger needs a matching approved source pin; only LV (never amended) may be absent without one.
 SNAPSHOT_REQUIRED = {"india-forward", "us-forward"}
+# The one freeze field each V2 runner writes into its ledger state at freeze (copied from its frozen config).
+SNAPSHOT_FREEZE_KEY = {"india-forward": "freeze_date", "us-forward": "freeze_at_ist"}
 LIVE_ONLY_PIN_REQUIRED = {"india-forward-v4"}
 LIVE_ONLY_UNPINNED = {"india-forward-lv"}
 
@@ -111,7 +117,7 @@ def check_snapshot(label: str, module_name: str, ledger: str, pins: dict) -> boo
         version = json.loads((folder / "active.json").read_text())["version"]
         directory = folder / "versions" / version
         manifest = json.loads((directory / "manifest.json").read_text())
-        problems = snapshot_problems(directory, manifest, fingerprint)
+        problems = snapshot_problems(directory, manifest, fingerprint, SNAPSHOT_FREEZE_KEY.get(ledger))
         digest, hashes = fingerprint(manifest["config"], module.code_sources())
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
         print(f"BAD {label:9} ledger present but incomplete or unreadable: {type(exc).__name__}: {exc}")
@@ -133,9 +139,12 @@ def check_snapshot(label: str, module_name: str, ledger: str, pins: dict) -> boo
     return ok
 
 
-def snapshot_problems(directory: Path, manifest: dict, fingerprint) -> list[str]:
-    """Internal consistency of a tracked ledger version: archived code and SQLite file (read-only)."""
+def snapshot_problems(directory: Path, manifest: dict, fingerprint, freeze_key: str | None) -> list[str]:
+    """Internal consistency of a ledger version: archived code and SQLite file (read-only). The V2 state-shape
+    checks run only with a V2 ``freeze_key``; a present V4/LV ledger gets the generic SQLite checks."""
     problems = []
+    if manifest.get("version") != directory.name:
+        problems.append(f"manifest version {manifest.get('version')!r} does not match its folder {directory.name!r}")
     archived = {path.name: path.read_bytes() for path in sorted((directory / "code").glob("*.py"))}
     digest, hashes = fingerprint(manifest["config"], archived)
     if hashes != manifest["code_sha256"] or digest != manifest["sha256_config_and_code"]:
@@ -149,13 +158,50 @@ def snapshot_problems(directory: Path, manifest: dict, fingerprint) -> list[str]
         connection = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
         try:
             result = connection.execute("PRAGMA integrity_check").fetchone()[0]
-            tables = connection.execute("SELECT count(*) FROM sqlite_master WHERE type = 'table'").fetchone()[0]
+            tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+            states = (connection.execute("SELECT id, json FROM state").fetchall()
+                      if freeze_key and result == "ok" and {"state", "days"} <= tables else None)
         finally:
             connection.close()
         if result != "ok":
             problems.append(f"ledger.sqlite integrity_check: {result}")
-        elif tables == 0:
+        elif not tables:
             problems.append("ledger.sqlite has no tables")
+        elif freeze_key is None:  # live-only V4/LV ledger: its state shape differs from V2's, so no V2 checks
+            pass
+        elif states is None:
+            problems.append(f"ledger.sqlite lacks the runner's state/days tables (has {sorted(tables)})")
+        elif len(states) != 1 or states[0][0] != 1:
+            problems.append(f"ledger.sqlite must hold exactly one state row (id 1), found {len(states)}")
+        else:
+            problems.extend(ledger_mismatches(json.loads(states[0][1]), manifest["config"], freeze_key))
+    return problems
+
+
+def ledger_mismatches(state, config: dict, freeze_key: str) -> list[str]:
+    """Consistency (not authenticity) of the ledger state with its manifest, in the shape the runner writes:
+    ``accounts`` is an object with one object per name in the config's nonempty, distinct ``accounts`` list, and the
+    only freeze field is ``freeze_key``, equal to the config's nonempty string value."""
+    if not isinstance(state, dict):
+        return [f"ledger state is not a JSON object ({type(state).__name__})"]
+    problems = []
+    names = config.get("accounts")
+    accounts = state.get("accounts")
+    if not (isinstance(names, list) and names and all(isinstance(name, str) and name for name in names)
+            and len(set(names)) == len(names)):
+        problems.append(f"manifest config accounts must be a nonempty list of distinct names, found {names!r}")
+    elif not isinstance(accounts, dict) or not all(isinstance(account, dict) for account in accounts.values()):
+        problems.append(f"ledger accounts must be an object of per-account objects, found {type(accounts).__name__}")
+    elif set(accounts) != set(names):
+        problems.append(f"ledger accounts {sorted(accounts)} differ from the manifest's {sorted(names)}")
+    expected = config.get(freeze_key)
+    present = sorted(key for key in ("freeze_date", "freeze_at_ist") if key in state)
+    if not isinstance(expected, str) or not expected:
+        problems.append(f"manifest config {freeze_key} must be a nonempty string, found {expected!r}")
+    elif present != [freeze_key]:
+        problems.append(f"ledger state must record only {freeze_key!r} as its freeze field, found {present}")
+    elif state[freeze_key] != expected:
+        problems.append(f"ledger {freeze_key} {state[freeze_key]!r} differs from the manifest's {expected!r}")
     return problems
 
 
