@@ -3,7 +3,8 @@
 Research, backtests and the **frozen forward paper tests**, split out of the production
 repository on 15 November 2026 with full Git
 history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Published at
-<https://github.com/hkedia08/trading-research>; the forward ledgers and data caches stay local (see below).
+<https://github.com/hkedia08/trading-research>. Only historical snapshots of the India and U.S. V2 forward
+ledgers are checked in; the current forward ledgers, the V4 and LV ledgers and the data caches stay local (see below).
 **No broker connection and no real orders, ever.**
 
 **Cleanup, 21 November 2026:** removed the Day-1 root scratch files (fictional `demo.py`, the
@@ -32,9 +33,12 @@ editable from a local checkout into `.venv`).
 | `tests/data/` | offline research data tests (survivorship Tiingo fill) |
 | `scripts/` | `ci.py`, `check_forward_integrity.py`, `verify_split.py` |
 
-Many forward-ledger files (`ledger.sqlite`, `state.json`, `manifest.json`, CSVs, reports, archived
-amendment code, the whole V4 ledger) are intentionally **uncommitted working-tree files**; never
-`git add`, reset, clean or reformat them. Calendars/error snapshots and data caches are ignored.
+The repository tracks only historical snapshots of the India V2 and U.S. V2 ledgers (`active.json`,
+`manifest.json`, `ledger.sqlite`, `state.json`, CSVs, archived freeze code and early reports, from before the
+14 November 2026 approved amendments). In the author's working folder the current files of those ledgers
+(including archived amendment code) and the whole V4 and LV ledgers are intentionally **uncommitted
+working-tree files**; never `git add`, reset, clean or reformat them. Calendars/error snapshots and data caches
+are ignored.
 
 ## Setup
 
@@ -48,16 +52,17 @@ git clone https://github.com/hkedia08/trading-research.git
 cd trading-research
 $env:TS_PRODUCTION_REPO = "..\trading-desk"
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe scripts\ci.py --install
+.\.venv\Scripts\python.exe scripts\ci.py --install --public-snapshot   # install + offline checks
 ```
 
-In a fresh clone, the forward-test integrity gate and the forward runners fail because the ledgers are
-local-only. The offline test suites still run:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider   # parity + data tests
-.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --rootdir honest-test (Get-ChildItem honest-test\test_*.py)
-```
+In a fresh clone, use `--public-snapshot` (also accepted without `--install`). Everything runs offline:
+ruff, the parity/data tests, the honest-test tests and the integrity gate in its **public-snapshot mode**.
+That mode checks the two tracked V2 snapshots (archived code against their manifests, SQLite integrity,
+and current code equal to the next approved pinned amendment) and V4's source hashes against its approved
+pin. It prints the V4 and LV ledgers as `UNAVAILABLE` (live-only, **not verified**), and it fails on any
+missing, partial or corrupt tracked ledger. It is not the live gate: without the flag, `ci.py` and
+`check_forward_integrity.py` require the live ledgers and fail in a fresh clone. The forward runners need
+the live ledgers and network data, so don't run them from a fresh clone.
 
 ## Forward runners (idempotent; run every 6 hours on the author's machine)
 
@@ -80,6 +85,7 @@ and refuses to touch a ledger if the code changed without a pinned, approved ame
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\ci.py                          # ruff + integrity + parity/data tests + honest-test tests
+.\.venv\Scripts\python.exe scripts\ci.py --public-snapshot        # the same for a fresh public clone (see Setup)
 .\.venv\Scripts\python.exe -B scripts\check_forward_integrity.py  # read-only: frozen fingerprints vs manifests/pins
 .\.venv\Scripts\python.exe -B scripts\verify_split.py --root . --ledgers-only   # ledger byte manifest (used for the 15 Nov 2026 split)
 ```
