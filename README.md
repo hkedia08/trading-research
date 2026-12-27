@@ -1,20 +1,22 @@
 # Trading research (paper-only)
 
 Research, backtests and the **frozen forward paper tests**, split out of the production
-repository `../paper-trading-demo` on 15 November 2026 with full Git
-history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Local Git
-repository, no remote; nothing is uploaded. **No broker connection and no real orders, ever.**
+repository on 15 November 2026 with full Git
+history (`git filter-repo` of `honest-test/`, `all-index-month/` and the root one-offs). Published at
+<https://github.com/hkedia08/trading-research>; the forward ledgers and data caches stay local (see below).
+**No broker connection and no real orders, ever.**
 
 **Cleanup, 21 November 2026:** removed the Day-1 root scratch files (fictional `demo.py`, the
 `check_nifty_*` one-month Nifty examples and their CSV/JSON outputs), the early `all-index-month/` study,
 the ignored third-party `backtesting.py/` clone, and the three superseded V1 forward versions (India
 `20261107T152756-16d19d8bf6e3`, U.S. `20261107T160425-e3822d333a08` and `20261108T173610-b1b054388c6f`;
 none ever recorded a fill; `superseded.json` keeps their record). Everything tracked is recoverable from
-Git history at `49e33f0`. The 45 official NSE index reports that the `honest-test/all-index-ml` and
+Git history at `26298e8` (the commit before the cleanup). The 45 official NSE index reports that the `honest-test/all-index-ml` and
 trend-model studies use were moved into `honest-test/all-index-ml/source/` (bytes and SHA-256 unchanged).
 
 The production system never imports this repository. This repository imports the production package
-`trading_system` (installed editable from the production checkout into `.venv`).
+`trading_system` from [hkedia08/trading-desk](https://github.com/hkedia08/trading-desk) (installed
+editable from a local checkout into `.venv`).
 
 ## Layout
 
@@ -36,13 +38,28 @@ amendment code, the whole V4 ledger) are intentionally **uncommitted working-tre
 
 ## Setup
 
+`scripts\ci.py --install` installs `trading_system` editable with the pins from the production
+`requirements.lock`. It expects the production checkout at `..\paper-trading-demo`; set
+`TS_PRODUCTION_REPO` to use another path, such as a fresh clone of `trading-desk`:
+
 ```powershell
-cd <path-to>\trading-research
+git clone https://github.com/hkedia08/trading-desk.git
+git clone https://github.com/hkedia08/trading-research.git
+cd trading-research
+$env:TS_PRODUCTION_REPO = "..\trading-desk"
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe scripts\ci.py --install   # pins from the production requirements.lock; editable trading_system
+.\.venv\Scripts\python.exe scripts\ci.py --install
 ```
 
-## Forward runners (idempotent; the session automation runs them every 6 hours)
+In a fresh clone, the forward-test integrity gate and the forward runners fail because the ledgers are
+local-only. The offline test suites still run:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider   # parity + data tests
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --rootdir honest-test (Get-ChildItem honest-test\test_*.py)
+```
+
+## Forward runners (idempotent; run every 6 hours on the author's machine)
 
 Run from this folder (`-B`: never write bytecode next to the frozen code):
 
@@ -75,9 +92,8 @@ this folder, and the production daily backup includes the forward-ledger folders
 # Research notes
 
 The single local working folder for the Indian and U.S. research is
-`trading-research/`. It has a local Git
-repository with no remote. `.gitignore` excludes local Python environments, caches and secret
-configuration.
+`trading-research/`, published at <https://github.com/hkedia08/trading-research>. `.gitignore`
+excludes local Python environments, caches and secret configuration.
 Saved market data and experiment results remain eligible for version control.
 
 The Indian examples are described below, with longer-term experiments, the
