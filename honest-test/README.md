@@ -1108,6 +1108,17 @@ all 25 are present in later and full-history comparisons. Run:
 ..\.venv\Scripts\python.exe -m pytest -q test_walkforward_strategy_experiment.py
 ```
 
+The runner rewrites `walkforward-experiment\comparison.csv` and
+`summary.json`; on an unmodified checkout their content should be unchanged
+apart from line endings (`git diff --ignore-cr-at-eol -- walkforward-experiment`
+prints nothing). It reads the 1,946 NSE daily files and the Sensex file through the
+SHA-256 pins in `all-index-ml\source_manifest.json`. Git may check these CSVs
+out with LF or CRLF line endings, so the loader accepts a file only if its
+bytes match the pin exactly or a pure LF/CRLF conversion of uniformly
+terminated bytes re-hashes to that same pin, and it then parses the pinned
+bytes. Any other content change, mixed line endings, or a path outside the
+project still fails.
+
 In the already-inspected later period, the 50-day SMA regime had median return
 28.38%, median max drawdown -19.67%, and median invested exposure 62.3%; the
 200-day regime had 20.41%, -24.00%, and 73.8%; buy-and-hold had 46.01%,
@@ -1143,8 +1154,27 @@ handoff or this project. All 19 saved Python scripts in the handoff already
 matched their project copies byte-for-byte, so no extra code was copied.
 The existing `walkforward_strategy_experiment.py` is the Indian-index runner,
 not a documented U.S. reproduction command. The restored reports therefore
-remain archival outputs: their calculations and data adjustment/provenance
-have not been independently revalidated by this restoration.
+remain archival outputs: their data adjustment/provenance has not been
+independently revalidated by this restoration.
+
+`rederive_us_market_experiment.py` is a read-only offline check added later
+(December 2026). It feeds the 15 archived CSVs, cut at 2026-11-05, through the
+shared `walkforward_strategy_experiment` engine with the same six rules,
+next-open fills and 0.05% charged on each buy and each sell, then compares all
+270 archived rows (tolerance 1e-6, because the archive is rounded to six
+decimals). It passes only if both tables have exactly those 270 uniquely
+keyed rows, with matching dates and no missing or non-finite values. It writes
+no files and exits non-zero on any failure. For example,
+SPY's 200-day SMA regime from 2010-01-04 to 2026-11-05 re-derives
+$100,000 to $400,572.84 after $7,961.08 of modelled fees (46 round trips).
+Agreement only shows that this engine and these CSVs explain the archive; the
+CSVs carry no original pins, and taxes, slippage, spreads, dividends, fund
+fees, financing and tracking differences remain excluded. It is not a
+provenance, profitability or tradability claim.
+
+```powershell
+..\.venv\Scripts\python.exe -B rederive_us_market_experiment.py
+```
 
 The historical periods have already been inspected; they are not a fresh
 holdout. Comparing six strategies adds multiple-testing risk. Saved results

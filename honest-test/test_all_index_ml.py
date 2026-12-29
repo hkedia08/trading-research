@@ -1,15 +1,25 @@
 """Focused tests for the all-index historical direction experiment."""
 
+import hashlib
+import os
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import pandas as pd
 
 from compare_all_index_ml import (
+    PROJECT,
     TEST_START,
     VALIDATION_START,
     clean_history,
     evaluate_index,
+    load_official_history,
+    pinned_bytes,
+    project_path,
     samples,
     temporal_splits,
 )
@@ -129,6 +139,60 @@ class DirectionExperimentTests(unittest.TestCase):
         self.assertEqual(result["always_up_accuracy_percent"], 100.0)
         self.assertTrue((table["signal_date"] < table["entry_date"]).all())
         self.assertTrue((table["entry_date"] < table["outcome_date"]).all())
+
+    def test_pinned_source_accepts_only_exact_or_pure_line_ending_variants(self):
+        crlf = b"Index Name,Open\r\nNifty 50,100.5\r\nNifty Bank,200.25\r\n"
+        lf = crlf.replace(b"\r\n", b"\n")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "source.csv"
+            for original in (crlf, lf):
+                pin = hashlib.sha256(original).hexdigest()
+                for checkout in (crlf, lf):
+                    path.write_bytes(checkout)
+                    self.assertEqual(pinned_bytes(path, pin, "changed"), original)
+                rejected = [
+                    checkout.replace(b"100.5", b"100.6") for checkout in (crlf, lf)
+                ] + [
+                    b"Index Name,Open\r\nNifty 50,100.5\nNifty Bank,200.25\r\n",
+                    b"Index Name,Open\rNifty 50,100.5\rNifty Bank,200.25\r",
+                    original + b"\n",
+                    b"",
+                ]
+                for content in rejected:
+                    path.write_bytes(content)
+                    with self.assertRaisesRegex(ValueError, "changed"):
+                        pinned_bytes(path, pin, "changed")
+
+    def test_manifest_paths_are_portable_and_stay_inside_project(self):
+        expected = PROJECT / "honest-test" / "all-index-ml" / "source" / "a.csv"
+        self.assertEqual(project_path("honest-test\\all-index-ml\\source\\a.csv"), expected)
+        self.assertEqual(project_path("honest-test/all-index-ml/source/a.csv"), expected)
+        for unsafe in ("", "..\\secret.csv", "honest-test/../../x.csv", "C:\\x.csv", "/etc/x.csv", "C:x.csv"):
+            with self.assertRaises(ValueError):
+                project_path(unsafe)
+
+    def test_manifest_path_cannot_escape_project_through_a_link(self):
+        with tempfile.TemporaryDirectory() as folder:
+            project, outside = Path(folder) / "project", Path(folder) / "outside"
+            project.mkdir()
+            outside.mkdir()
+            link = project / "link"
+            if os.name == "nt":
+                made = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], capture_output=True)
+                if made.returncode:
+                    self.skipTest("directory junction unavailable")
+            else:
+                link.symlink_to(outside, target_is_directory=True)
+            with mock.patch("compare_all_index_ml.PROJECT", project):
+                self.assertEqual(project_path("inside\\a.csv"), project / "inside" / "a.csv")
+                with self.assertRaisesRegex(ValueError, "outside the project"):
+                    project_path("link\\a.csv")
+
+    def test_official_history_loads_from_this_checkout(self):
+        histories, excluded, _, manifest = load_official_history()
+        self.assertEqual(len(histories), 25)
+        self.assertFalse(excluded)
+        self.assertEqual(len(manifest["sources"]), 1946)
 
 
 if __name__ == "__main__":

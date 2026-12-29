@@ -5,6 +5,7 @@ import pandas as pd
 
 from walkforward_strategy_experiment import (
     build_targets,
+    evaluate,
     period_bounds,
     simulate_window,
 )
@@ -68,6 +69,35 @@ class WalkForwardStrategyTests(unittest.TestCase):
         self.assertLess(periods["early"][1], pd.Timestamp("2023-01-01"))
         self.assertGreaterEqual(periods["later"][0], pd.Timestamp("2023-01-01"))
         self.assertEqual(periods["full"][1], dates[-1])
+
+    def test_archived_us_comparison_is_rederived_with_costs(self):
+        import rederive_us_market_experiment as us
+
+        histories, _ = us.load_archive()
+        archived = pd.read_csv(us.ARCHIVE / "comparison.csv")
+        recomputed = evaluate(histories)
+        result = us.compare(recomputed, archived)
+        self.assertTrue(result["pass"], result)
+        self.assertEqual(result["archived_rows"], 270)
+        case = us.case_detail(histories, archived)
+        self.assertGreater(case["fees_usd"], 0)
+        self.assertAlmostEqual(case["difference_usd"], 0, delta=us.TOLERANCE)
+
+        tampered = archived.copy()
+        tampered.loc[0, "ending_equity"] += 0.01
+        self.assertFalse(us.compare(recomputed, tampered)["pass"])
+        self.assertFalse(us.compare(recomputed, archived.iloc[1:])["pass"])
+        duplicated = pd.concat([archived, archived.iloc[[0]]], ignore_index=True)
+        self.assertEqual(us.compare(recomputed, duplicated)["missing_or_duplicate_keys"], 1)
+        self.assertFalse(us.compare(recomputed, duplicated)["pass"])
+        self.assertFalse(us.compare(pd.concat([recomputed, recomputed.iloc[[0]]]), duplicated)["pass"])
+        for column in ("ending_equity", "start"):
+            blank = archived.copy()
+            blank.loc[0, column] = np.nan
+            self.assertFalse(us.compare(recomputed, blank)["pass"], column)
+        missing_key = archived.copy()
+        missing_key.loc[0, "strategy"] = np.nan
+        self.assertFalse(us.compare(recomputed, missing_key)["pass"])
 
 
 if __name__ == "__main__":

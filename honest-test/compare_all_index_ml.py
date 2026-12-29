@@ -5,7 +5,7 @@ import hashlib
 import io
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 import pandas as pd
@@ -85,6 +85,38 @@ def clean_history(raw, dates):
     }
 
 
+def project_path(stored):
+    """Resolve a manifest path recorded with Windows or POSIX separators inside the project."""
+    stored_path = PureWindowsPath(stored)
+    if not stored_path.parts or stored_path.anchor or ".." in stored_path.parts:
+        raise ValueError(f"Unsafe source path in manifest: {stored}")
+    path = PROJECT.joinpath(*stored_path.parts)
+    if not path.resolve().is_relative_to(PROJECT.resolve()):
+        raise ValueError(f"Source path resolves outside the project: {stored}")
+    return path
+
+
+def pinned_bytes(path, expected_sha256, error):
+    """Return the exact pinned bytes of a checked-out source file, or raise ``ValueError(error)``.
+
+    Git may check these CSVs out with LF or CRLF line endings. Accept the file only if its bytes
+    match the pin, or if a pure LF<->CRLF conversion of a file with uniform line endings re-hashes
+    to the pin; the reconstructed pinned bytes are returned so parsing is byte-identical.
+    """
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() == expected_sha256:
+        return content
+    if b"\r" not in content:
+        original = content.replace(b"\n", b"\r\n")
+    elif content.count(b"\r") == content.count(b"\r\n") == content.count(b"\n"):
+        original = content.replace(b"\r\n", b"\n")
+    else:
+        raise ValueError(error)
+    if hashlib.sha256(original).hexdigest() != expected_sha256:
+        raise ValueError(error)
+    return original
+
+
 def load_official_history():
     manifest = json.loads((OUTPUT / "source_manifest.json").read_text(encoding="utf-8"))
     if manifest["failures"] or manifest["requested_sessions"] != manifest["completed_sessions"]:
@@ -97,9 +129,8 @@ def load_official_history():
     labels = {canonical(name): label for label, name in UNIVERSE if name != "SENSEX"}
     records = {label: [] for label, _ in UNIVERSE}
     for entry in sources:
-        content = (PROJECT / entry["path"]).read_bytes()
-        if hashlib.sha256(content).hexdigest() != entry["sha256"]:
-            raise ValueError(f"NSE source checksum changed: {entry['path']}")
+        content = pinned_bytes(project_path(entry["path"]), entry["sha256"],
+                               f"NSE source checksum changed: {entry['path']}")
         verify_report(content, entry["date"])
         for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig"))):
             label = labels.get(canonical(row["Index Name"]))
@@ -114,10 +145,8 @@ def load_official_history():
                     }
                 )
 
-    sensex_path = PROJECT / manifest["sensex_path"]
-    content = sensex_path.read_bytes()
-    if hashlib.sha256(content).hexdigest() != manifest["sensex_sha256"]:
-        raise ValueError("Sensex history checksum changed.")
+    content = pinned_bytes(project_path(manifest["sensex_path"]), manifest["sensex_sha256"],
+                           "Sensex history checksum changed.")
     sensex = pd.read_csv(io.BytesIO(content))
     sensex["Date"] = pd.to_datetime(sensex["Date"], format="%d-%B-%Y")
     records["SENSEX"] = sensex.to_dict("records")
